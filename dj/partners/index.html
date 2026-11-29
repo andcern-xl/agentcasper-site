@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partners | Formerly Casper</title>
+<meta name="description" content="Friends of Formerly Casper: trusted services for your wedding, party or event in Singapore, plus ways to partner with Formerly Casper.">
+<meta property="og:title" content="Partners | Formerly Casper">
+<meta property="og:description" content="Trusted services for your wedding, party or event in Singapore.">
+<meta property="og:image" content="https://agentcasper.work/dj/images/booth-night.jpg">
+<meta name="theme-color" content="#262626">
+<link rel="icon" href="/dj/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/dj/style.css?v=20261129c">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/dj/" aria-label="Formerly Casper"><img src="/dj/images/formerly-casper-amber.svg" alt="Formerly Casper" width="67" height="30"></a>
+    <nav class="links">
+      <a href="/dj/#about">About</a>
+      <a href="/dj/#mixes">Mixes</a>
+      <a href="/dj/#events">Past Events</a>
+      <a href="/dj/#rates">Rates</a>
+      <a href="/dj/partners/" aria-current="page">Partners</a>
+    </nav>
+    <a class="btn primary sm" href="/dj/#book">Book Me</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <h1><span>Friends &amp;</span><span>Partners</span></h1>
+    <div class="hero-row">
+      <div class="hero-logo"><img src="/dj/images/formerly-casper-amber.svg" alt="Formerly Casper" width="300" height="134"></div>
+      <div class="hero-photo"><img src="/dj/images/wedding-booth.jpg" alt="Formerly Casper at a wedding DJ booth" style="object-position: 50% 45%"></div>
+      <div class="hero-copy">
+        <p class="tag">People I work with<br>and trust.</p>
+        <p class="types">Planning a wedding, party or launch?<br>Mention Formerly Casper when you book.</p>
+        <div class="actions">
+          <a class="btn primary" href="#services">See Partners</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="services">
+  <div class="wrap">
+    <p class="kicker">Services</p>
+    <h2>Get It Sorted</h2>
+    <div class="partners" id="partner-list"></div>
+  </div>
+</section>
+
+<section class="block" id="partner-with-me">
+  <div class="wrap">
+    <p class="kicker">Tie-Ups</p>
+    <h2>Partner With Me</h2>
+    <div class="ways">
+      <div class="way"><h3>Venues and Bars</h3><p>Recurring nights and residencies.</p></div>
+      <div class="way"><h3>Brands and Sponsors</h3><p>Launches, activations and parties.</p></div>
+      <div class="way"><h3>Event Organisers and Planners</h3><p>A DJ you can send your clients to.</p></div>
+      <div class="way"><h3>DJs and Collectives</h3><p>B2B sets and co-hosted parties.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block book" id="contact">
+  <div class="wrap">
+    <p class="kicker">Let's Talk</p>
+    <h2>Work Together</h2>
+    <p>Want to be listed here or set up a tie-up? Send a message.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://www.instagram.com/formerly.casper/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+        Message on Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Formerly Casper. DJ-as-a-Service, Singapore.</span>
+    <span>2026 · <a href="/dj/">DJ</a> · <a href="https://www.instagram.com/formerly.casper/" target="_blank" rel="noopener">Instagram</a> · <a href="/">Agent Casper</a></span>
+  </div>
+</footer>
+
+<script src="/dj/fit.js?v=20261129b"></script>
+<script>
+  // Partner list. Add a friend by copying a block. Leave `perk` empty to hide the perk line.
+  const PARTNERS = [
+    {
+      name: "Canvaseety",
+      category: "Hair and Makeup",
+      line: "Painting people prettier since 2015",
+      desc: "Singapore hair and makeup team. Bridal makeup and hair for weddings, solemnisations and pre-wedding shoots, plus makeovers for dinners and corporate events.",
+      perk: "",
+      site: "https://www.canvaseety.com/",
+      instagram: "https://instagram.com/canvaseety",
+    },
+  ];
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const card = p =>
+    '<article class="card partner">' +
+      '<span class="cat">' + esc(p.category) + '</span>' +
+      '<h3>' + esc(p.name) + '</h3>' +
+      (p.line ? '<p class="line">' + esc(p.line) + '</p>' : '') +
+      '<p class="desc">' + esc(p.desc) + '</p>' +
+      (p.perk ? '<p class="perk"><b>Perk:</b> ' + esc(p.perk) + '</p>' : '') +
+      '<div class="actions">' +
+        (p.site ? '<a class="btn primary sm" href="' + esc(p.site) + '" target="_blank" rel="noopener">Visit Site</a>' : '') +
+        (p.instagram ? '<a class="btn ghost sm" href="' + esc(p.instagram) + '" target="_blank" rel="noopener">Instagram</a>' : '') +
+      '</div>' +
+    '</article>';
+
+  document.getElementById('partner-list').innerHTML = PARTNERS.map(card).join('') +
+    '<article class="card partner"><span class="cat">Your Service</span><h3>Get Listed</h3>' +
+    '<p class="desc">Photographers, florists, venues, bartenders. If my clients would need you, let\'s talk.</p>' +
+    '<div class="actions"><a class="btn ghost sm" href="#contact">Get in Touch</a></div></article>';
+</script>
+</body>
+</html>
