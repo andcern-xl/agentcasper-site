@@ -40,7 +40,6 @@
       "id": "formerly-casper-jersey",
       "name": "Formerly Casper Jersey",
       "price": 25.99,
-      "variantLabel": "Style",
       "variants": [
         {
           "id": "black",
@@ -275,77 +274,9 @@
               ]
             ]
           }
-        },
-        {
-          "id": "pink-crop",
-          "label": "Pink Crop",
-          "images": [
-            "/shop/images/fc-crop-pink-1.jpg",
-            "/shop/images/fc-crop-pink-2.jpg",
-            "/shop/images/fc-crop-pink-3.jpg"
-          ],
-          "description": "Pink fitted crop top, crew neck, cropped above the waist. Pale blue collar and cuffs. Stretchy cotton (95% cotton, 5% spandex). Same print as the pink jersey.\n\nPrint:\n- Front: a misty mushroom forest in grainy pastels, with flowers, butterflies and small frogs\n- Back: the Formerly Casper logo, number 26 (for 2026), AGENTCASPER.WORK / EST 2026, with the Agent Casper ghost in a flower crown",
-          "sizes": [
-            "S",
-            "M",
-            "L",
-            "XL"
-          ],
-          "buy": {
-            "S": "https://buy.stripe.com/14A28s7y28Pj35Cb9s3ks0R",
-            "M": "https://buy.stripe.com/6oUfZi7y2d5z49G7Xg3ks0S",
-            "L": "https://buy.stripe.com/14A6oIbOi1mRdKg5P83ks0T",
-            "XL": "https://buy.stripe.com/9B628s6tYghL35Ccdw3ks0U"
-          },
-          "chart": {
-            "title": "Size chart: Pink Crop",
-            "note": "Measurements in cm, weight in kg. Chest is all the way around, measured unstretched: the fabric (95% cotton, 5% spandex) stretches a lot, so it fits snug. Size up for a looser fit. Allow 1 to 3 cm either way.",
-            "columns": [
-              "Size",
-              "Chest",
-              "Length",
-              "Shoulder",
-              "Sleeve",
-              "Weight"
-            ],
-            "rows": [
-              [
-                "S",
-                "70",
-                "45",
-                "36",
-                "12.5",
-                "40-45"
-              ],
-              [
-                "M",
-                "72",
-                "46",
-                "37",
-                "13",
-                "45-50"
-              ],
-              [
-                "L",
-                "74",
-                "47",
-                "38",
-                "13.5",
-                "50-55"
-              ],
-              [
-                "XL",
-                "76",
-                "48",
-                "39",
-                "14",
-                "55-60"
-              ]
-            ]
-          }
         }
       ],
-      "description": "Formerly Casper V-neck football jersey in black or pink, plus a pink crop top. Best for raves and festivals.",
+      "description": "Formerly Casper V-neck football jersey in black or pink. Best for raves and festivals.",
       "sizes": [
         "S",
         "M",
