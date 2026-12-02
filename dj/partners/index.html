@@ -114,7 +114,7 @@
       desc: "Boutique event and brand experience consultancy with over 20 years in the industry. Event concepts, planning and execution, entertainment, DJ and talent management, for weddings, corporate functions and lifestyle events.",
       perk: "",
       site: "",
-      instagram: "",
+      instagram: "https://www.instagram.com/whitelabelkollektiv/",
     },
   ];
 
@@ -129,7 +129,7 @@
       (p.perk ? '<p class="perk"><b>Perk:</b> ' + esc(p.perk) + '</p>' : '') +
       '<div class="actions">' +
         (p.site ? '<a class="btn primary sm" href="' + esc(p.site) + '" target="_blank" rel="noopener">Visit Site</a>' : '') +
-        (p.instagram ? '<a class="btn ghost sm" href="' + esc(p.instagram) + '" target="_blank" rel="noopener">Instagram</a>' : '') +
+        (p.instagram ? '<a class="btn ' + (p.site ? 'ghost' : 'primary') + ' sm" href="' + esc(p.instagram) + '" target="_blank" rel="noopener">Instagram</a>' : '') +
       '</div>' +
     '</article>';
 
