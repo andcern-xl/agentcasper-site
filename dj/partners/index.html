@@ -107,11 +107,21 @@
       site: "https://www.canvaseety.com/",
       instagram: "https://instagram.com/canvaseety",
     },
+    {
+      name: "Whitelabel Kollektiv",
+      category: "Music Production",
+      line: "Exceptional experiences, without the unnecessary fuss",
+      desc: "Boutique event and brand experience consultancy with over 20 years in the industry. Event concepts, planning and execution, entertainment, DJ and talent management, for weddings, corporate functions and lifestyle events.",
+      perk: "",
+      site: "",
+      instagram: "",
+    },
   ];
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const card = p =>
-    '<article class="card partner">' +
+    '<article class="card partner" data-utm="' + slug(p.name) + '">' +
       '<span class="cat">' + esc(p.category) + '</span>' +
       '<h3>' + esc(p.name) + '</h3>' +
       (p.line ? '<p class="line">' + esc(p.line) + '</p>' : '') +
@@ -128,5 +138,6 @@
     '<p class="desc">Photographers, florists, venues, bartenders. If my clients would need you, let\'s talk.</p>' +
     '<div class="actions"><a class="btn ghost sm" href="#contact">Get in Touch</a></div></article>';
 </script>
+<script src="/dj/utm.js?v=20261203"></script>
 </body>
 </html>
