@@ -46,9 +46,126 @@
      p.variantLabel names the picker (default "Colour"). */
   function imagesOf(q) { return (q.variants && q.variants[0] && q.variants[0].images) || q.images || []; }
 
+  /* ---- The bag (8 Dec 2026). Lives in this browser only (localStorage) and holds product, colour, size and quantity,
+     never a price. Checkout posts it to the Agent Casper server, which prices every line from products.json and opens ONE
+     Stripe checkout for the whole order (agent-engine src/shop.ts). Same idea as Art by Forma's cart. */
+  var CAT = null;                                   /* {list, cur, sizes} once the catalog has loaded */
+  var BAG_KEY = 'ac-bag-v1', MAX_QTY = 10, MAX_LINES = 20;
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var CHECKOUT = local ? 'http://127.0.0.1:8787/shop/checkout' : 'https://inbox.agentcasper.work/shop/checkout';
+  var Bag = {
+    lines: function () {
+      try { var r = JSON.parse(localStorage.getItem(BAG_KEY) || '[]'); return Array.isArray(r) ? r.filter(function (l) { return l && typeof l.p === 'string' && typeof l.s === 'string' && l.q > 0; }) : []; } catch (e) { return Bag._mem || []; }
+    },
+    save: function (ls) { Bag._mem = ls; try { localStorage.setItem(BAG_KEY, JSON.stringify(ls)); } catch (e) { /* private mode: the bag lives in memory only */ } updateCount(); },
+    same: function (a, b) { return a.p === b.p && (a.v || '') === (b.v || '') && a.s === b.s; },
+    add: function (x) {
+      var ls = Bag.lines(), hit = ls.filter(function (l) { return Bag.same(l, x); })[0];
+      if (hit) hit.q = Math.min(MAX_QTY, hit.q + 1); else if (ls.length < MAX_LINES) ls.push({ p: x.p, v: x.v, s: x.s, q: 1 });
+      Bag.save(ls);
+    },
+    setQty: function (x, q) { Bag.save(q <= 0 ? Bag.lines().filter(function (l) { return !Bag.same(l, x); }) : Bag.lines().map(function (l) { if (Bag.same(l, x)) l.q = Math.min(MAX_QTY, q); return l; })); },
+    count: function () { return Bag.lines().reduce(function (n, l) { return n + l.q; }, 0); },
+    clear: function () { Bag.save([]); }
+  };
+  window.addEventListener('storage', function (e) { if (e.key === BAG_KEY) { updateCount(); if ($('#bag') && $('#bag').open) renderBag(); } });
+
+  /* What a bag line is in today's catalog: name, colour, price, photo, and a problem if it can no longer be bought.
+     The server checks the same rules again; this only lets the bag say so before checkout. */
+  function describeLine(l) {
+    var p = CAT && CAT.list.filter(function (x) { return x.id === l.p; })[0];
+    if (!p) return { ok: false, name: 'A shirt that is no longer in the shop', problem: 'No longer in the shop' };
+    var v = null;
+    if (p.variants && p.variants.length) { v = p.variants.filter(function (x) { return x.id === (l.v || p.variants[0].id); })[0]; if (!v) return { ok: false, name: p.name, problem: 'That colour is no longer in the shop' }; }
+    var q = v ? { buy: v.buy, soldOut: v.soldOut != null ? v.soldOut : p.soldOut, sizes: v.sizes || p.sizes } : p;
+    var sizes = q.sizes || CAT.sizes, so = q.soldOut, d = { ok: true, p: p, v: v, name: p.short || p.name, colour: v ? (v.label || v.id) : '', price: p.price, img: (v && v.images && v.images[0]) || (p.images || [])[0], link: linkFor(q, l.s) };
+    if (sizes.indexOf(l.s) < 0) { d.ok = false; d.problem = 'Size ' + l.s + ' is not sold'; }
+    else if (so === true || (Array.isArray(so) && so.indexOf(l.s) > -1)) { d.ok = false; d.problem = 'Size ' + l.s + ' is sold out'; }
+    else if (!d.link) { d.ok = false; d.problem = 'Size ' + l.s + ' is not on sale yet'; }
+    return d;
+  }
+
+  function updateCount() { var n = Bag.count(), c = $('#bag-count'), b = $('#bag-btn'); if (c) c.textContent = n; if (b) b.setAttribute('aria-label', 'Bag, ' + n + (n === 1 ? ' item' : ' items')); }
+  function openBag() { var d = $('#bag'); if (!d) return; renderBag(); if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); } }
+
+  function renderBag(error) {
+    var box = $('#bag-body'); if (!box) return; box.textContent = '';
+    box.appendChild(el('h2', null, 'Your bag'));
+    var ls = Bag.lines();
+    if (!ls.length) { box.appendChild(el('p', 'note', 'Your bag is empty. Pick a shirt and a size, then Add to bag.')); return; }
+    var cur = (CAT && CAT.cur) || 'USD', total = 0, bad = false, list = el('div', 'bag-lines');
+    ls.forEach(function (l) {
+      var d = describeLine(l), row = el('div', 'bag-line' + (d.ok ? '' : ' bad'));
+      var th = el('div', 'bag-thumb'); if (d.img) { var i = el('img'); i.src = d.img; i.alt = ''; th.appendChild(i); } row.appendChild(th);
+      var mid = el('div', 'bag-mid');
+      mid.appendChild(el('strong', null, d.name));
+      mid.appendChild(el('span', 'bag-meta', (d.colour ? d.colour + ', ' : '') + 'Size ' + l.s + (d.ok ? ', ' + money(d.price, cur) + ' each' : '')));
+      if (!d.ok) { bad = true; mid.appendChild(el('span', 'bag-problem', d.problem + '. Remove it to check out.')); }
+      var ctl = el('div', 'bag-ctl');
+      if (d.ok) {
+        var qty = el('span', 'qty');
+        var minus = el('button', null, '−'); minus.type = 'button'; minus.setAttribute('aria-label', 'One fewer'); minus.addEventListener('click', function () { Bag.setQty(l, l.q - 1); renderBag(); });
+        var plus = el('button', null, '+'); plus.type = 'button'; plus.setAttribute('aria-label', 'One more'); plus.disabled = l.q >= MAX_QTY; plus.addEventListener('click', function () { Bag.setQty(l, l.q + 1); renderBag(); });
+        qty.appendChild(minus); qty.appendChild(el('span', null, String(l.q))); qty.appendChild(plus); ctl.appendChild(qty);
+      }
+      var rm = el('button', 'link', 'Remove'); rm.type = 'button'; rm.addEventListener('click', function () { Bag.setQty(l, 0); renderBag(); }); ctl.appendChild(rm);
+      mid.appendChild(ctl); row.appendChild(mid);
+      row.appendChild(el('span', 'bag-sum', d.ok ? money(d.price * l.q, cur) : ''));
+      if (d.ok) total += Math.round(d.price * 100) * l.q;
+      list.appendChild(row);
+    });
+    box.appendChild(list);
+    var tot = el('div', 'bag-total'); tot.appendChild(el('span', null, 'Total')); tot.appendChild(el('strong', null, money(total / 100, cur))); box.appendChild(tot);
+    if (CAT && CAT.deliveryNote) box.appendChild(el('p', 'note', CAT.deliveryNote + ' You fill in your details and pay on the next page (Stripe). Discount codes go there too.'));
+    if (error) { var er = el('p', 'bag-error', error); er.setAttribute('role', 'alert'); box.appendChild(er); }
+    var go = el('button', 'btn primary bag-go', 'Check out'); go.type = 'button'; go.disabled = bad;
+    go.addEventListener('click', function () { checkout(go); });
+    box.appendChild(go);
+    var more = el('button', 'link bag-more', 'Keep shopping'); more.type = 'button'; more.addEventListener('click', function () { $('#bag').close(); }); box.appendChild(more);
+  }
+
+  function checkout(btn) {
+    var ls = Bag.lines(); if (!ls.length) return;
+    btn.disabled = true; btn.textContent = 'Opening secure checkout…';
+    var body = JSON.stringify({ lines: ls.map(function (l) { var x = { p: l.p, s: l.s, q: l.q }; if (l.v) x.v = l.v; return x; }) });
+    fetch(CHECKOUT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: body })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
+      .then(function (res) {
+        var u = res.j && res.j.url;
+        if (res.status === 200 && typeof u === 'string' && (/^https:\/\/checkout\.stripe\.com\//.test(u) || (local && /^http:\/\/127\.0\.0\.1:\d+\//.test(u)))) { location.href = u; return; }
+        if (res.status === 503 || res.status === 429 || res.status >= 500) return fallback(ls, res.j && res.j.error);
+        renderBag((res.j && res.j.error) || 'Could not start checkout. Please try again.');
+      })
+      .catch(function () { fallback(ls); });
+  }
+  /* Checkout server not switched on or not reachable: a bag of one size can still go to that size's own payment link, as before. */
+  function fallback(ls, why) {
+    var d = ls.length === 1 && describeLine(ls[0]);
+    if (d && d.ok && d.link) { location.href = d.link + (d.link.indexOf('?') > -1 ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(safeId(ls[0].p) + (d.v ? '_' + safeId(d.v.id) : '') + '_' + safeId(ls[0].s)); return; }
+    renderBag(why || 'Checkout for more than one size is not open yet. Please try again soon, or buy one size at a time.');
+  }
+
+  function initBag() {
+    var d = $('#bag'); if (!d) return;
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('.x')) d.close(); });
+    var b = $('#bag-btn'); if (b) b.addEventListener('click', openBag);
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('paid') === '1') {
+      Bag.clear();
+      var t = $('#paid'); if (t) t.hidden = false;
+      history.replaceState(null, '', location.pathname + (qs.get('p') ? '?p=' + encodeURIComponent(qs.get('p')) : ''));
+    } else if (qs.get('bag') === '1') {
+      history.replaceState(null, '', location.pathname);
+      if (Bag.count()) openBag();
+    }
+    updateCount();
+  }
+
   Promise.all([get('/shop/products.json'), get('/shop/size-chart.json').catch(function () { return null; })]).then(function (d) {
     var cat = d[0], chart = d[1], cur = cat.currency || 'USD', sizes = cat.sizes || ['S', 'M', 'L', 'XL', 'XXL'];
     var list = (cat.products || []).filter(function (p) { return p && p.id && p.name && !p.hidden; });
+    CAT = { list: list, cur: cur, sizes: sizes, deliveryNote: cat.deliveryNote };
+    initBag();
     if ($('#grid')) renderGrid(list, cur);
     if ($('#product')) renderProduct(list, cur, sizes, chart, cat.deliveryNote);
   }).catch(function () {
@@ -151,14 +268,14 @@
     right.appendChild(head);
     var row = el('div', 'sizes'); row.setAttribute('role', 'radiogroup'); row.setAttribute('aria-label', 'Size');
     var msg = el('p', 'note', 'Choose a size to continue.');
-    var buy = el('button', 'btn primary buy', 'Buy'); buy.type = 'button'; buy.disabled = true;
+    var buy = el('button', 'btn primary buy', 'Add to bag'); buy.type = 'button'; buy.disabled = true;
     sizes.forEach(function (s) {
       var b = el('button', 'size', s); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
       if (out.indexOf(s) > -1) { b.disabled = true; b.title = 'Sold out'; b.classList.add('out'); }
       b.addEventListener('click', function () {
         chosen = s; [].forEach.call(row.children, function (c) { c.classList.remove('on'); c.setAttribute('aria-checked', 'false'); });
         b.classList.add('on'); b.setAttribute('aria-checked', 'true');
-        if (linkFor(p, s)) { buy.disabled = false; msg.textContent = 'Size ' + s + ' selected.'; } else { buy.disabled = true; msg.textContent = 'Size ' + s + ' selected. Buying opens soon.'; }
+        if (linkFor(p, s)) { buy.disabled = false; msg.textContent = 'Size ' + s + ' selected.'; buy.textContent = 'Add to bag'; } else { buy.disabled = true; msg.textContent = 'Size ' + s + ' selected. Buying opens soon.'; }
       });
       row.appendChild(b);
     });
@@ -166,9 +283,12 @@
     if (!p.buy) buy.textContent = 'Not available yet';
     if (gone) { buy.textContent = 'Sold out'; buy.disabled = true; msg.textContent = ''; }
     buy.addEventListener('click', function () {
-      var u = chosen && linkFor(p, chosen); if (!u) return;
-      /* Stripe Payment Link; the product and size also travel as client_reference_id (letters, numbers, - and _ only) */
-      location.href = u + (u.indexOf('?') > -1 ? '&' : '?') + 'client_reference_id=' + encodeURIComponent(safeId(base.id) + (variant ? '_' + safeId(variant.id) : '') + '_' + safeId(chosen));
+      if (!chosen || !linkFor(p, chosen)) return;
+      /* Into the bag: one line per shirt, colour and size. Pay for everything together from the bag. */
+      Bag.add({ p: base.id, v: variant ? variant.id : undefined, s: chosen });
+      msg.textContent = 'Added size ' + chosen + ' to your bag.';
+      buy.textContent = 'Add another';
+      openBag();
     });
     var br = el('div', 'buyrow'); br.appendChild(buy); br.appendChild(msg); right.appendChild(br);
     if (deliveryNote) right.appendChild(el('p', 'note delivery', deliveryNote));

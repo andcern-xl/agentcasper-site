@@ -144,20 +144,50 @@
   #zoom-prev { left: 16px; top: 50%; transform: translateY(-50%); }
   #zoom-next { right: 16px; top: 50%; transform: translateY(-50%); }
   #zoom-count { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: rgba(255,255,255,.8); font: 500 13px var(--ui); z-index: 2; pointer-events: none; }
+  /* The bag (8 Dec 2026): a button in the header and a panel from the right */
+  .bar-right { display: flex; align-items: center; gap: 18px; }
+  .bag-btn { display: inline-flex; align-items: center; gap: 6px; font: 600 14px var(--ui); padding: 8px 14px; border-radius: 100px; border: 1px solid var(--hairline); background: var(--paper); color: inherit; cursor: pointer; }
+  .bag-btn:hover { border-color: var(--obsidian); }
+  #bag-count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--obsidian); color: #fff; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+  dialog#bag { border: 0; padding: 0; margin: 0 0 0 auto; height: 100vh; height: 100dvh; max-height: none; width: min(440px, 100vw); max-width: 100vw; box-shadow: -20px 0 60px rgba(7,7,9,.18); }
+  dialog#bag::backdrop { background: rgba(7,7,9,.45); }
+  #bag-body { padding: 28px 24px; position: relative; }
+  #bag-body h2 { margin: 0 0 18px; letter-spacing: -.03em; }
+  .bag-line { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; padding: 14px 0; border-top: 1px solid var(--hairline); align-items: start; }
+  .bag-thumb { width: 64px; height: 64px; border-radius: 10px; overflow: hidden; background: #ececf2; }
+  .bag-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bag-mid { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+  .bag-meta { color: var(--charcoal); font: 500 13px var(--ui); }
+  .bag-problem { color: #b42318; font: 500 13px var(--ui); }
+  .bag-line.bad .bag-thumb { opacity: .45; }
+  .bag-ctl { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--hairline); border-radius: 100px; }
+  .qty button { width: 32px; height: 32px; border: 0; background: none; font: 500 17px var(--ui); cursor: pointer; color: inherit; }
+  .qty button:disabled { color: #b0b0bb; cursor: not-allowed; }
+  .qty span { min-width: 22px; text-align: center; font: 600 14px var(--ui); }
+  .bag-sum { font: 600 14px var(--ui); white-space: nowrap; }
+  .bag-total { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--obsidian); font-size: 17px; margin-bottom: 4px; }
+  .bag-error { color: #b42318; font: 500 14px var(--ui); margin: 0 0 14px; }
+  .bag-go { width: 100%; }
+  .bag-more { display: block; margin: 14px auto 0; }
+  @media (max-width: 480px) { .bar a.back { display: none; } }
+  .paid { background: var(--paper); border-radius: 14px; padding: 14px 18px; margin: 0 0 20px; font-weight: 600; }
 </style>
 <script src="/motion.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body>
-<header><div class="bar"><a class="brand" href="/"><svg class="ghost-logo" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1C6.5 1 2.5 5 2.5 10.5V26l3.2-2.6L9 26l3-2.6L15 26l3.3-2.6L21.5 26V10.5C21.5 5 17.5 1 12 1z" fill="currentColor"/><circle cx="8.8" cy="11" r="1.6" fill="#fff"/><circle cx="15.2" cy="11" r="1.6" fill="#fff"/></svg>Agent Casper</a><a class="back" href="/">Back to the site</a></div></header>
+<header><div class="bar"><a class="brand" href="/"><svg class="ghost-logo" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1C6.5 1 2.5 5 2.5 10.5V26l3.2-2.6L9 26l3-2.6L15 26l3.3-2.6L21.5 26V10.5C21.5 5 17.5 1 12 1z" fill="currentColor"/><circle cx="8.8" cy="11" r="1.6" fill="#fff"/><circle cx="15.2" cy="11" r="1.6" fill="#fff"/></svg>Agent Casper</a><div class="bar-right"><a class="back" href="/">Back to the site</a><button class="bag-btn" id="bag-btn" type="button" aria-label="Bag, 0 items"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Bag <span id="bag-count">0</span></button></div></div></header>
 <main>
   <h1 class="shop-title">Shop.</h1>
+  <p class="paid" id="paid" role="status" hidden>Thank you, your order is paid. Stripe has emailed your receipt.</p>
   <div id="product"><p class="empty">Loading.</p></div>
   <dialog id="zoom" aria-label="Photo zoom"><div id="zoom-stage"><img id="zoom-img" alt="" draggable="false"></div><button class="zbtn" id="zoom-prev" type="button" aria-label="Previous photo">&#8249;</button><button class="zbtn" id="zoom-next" type="button" aria-label="Next photo">&#8250;</button><button class="zbtn" id="zoom-x" type="button" aria-label="Close" autofocus>&times;</button><p id="zoom-count"></p></dialog>
+  <dialog id="bag" aria-label="Your bag"><div id="bag-body"></div><button class="x" type="button" aria-label="Close">&times;</button></dialog>
   <dialog id="chart"><div id="chart-body"></div><button class="x" type="button" aria-label="Close">&times;</button></dialog>
 </main>
 <footer><a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="#" data-cookie-settings>Cookie settings</a></footer>
 <script src="/consent.js"></script>
-<script src="/shop/shop.js?v=12"></script>
+<script src="/shop/shop.js?v=13"></script>
 </body>
 </html>

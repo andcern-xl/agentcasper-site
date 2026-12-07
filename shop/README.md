@@ -38,6 +38,18 @@ STRIPE_SECRET_KEY=sk_live_... python3 create_stripe_links.py --live      # real
 ```
 For each product and size it creates a Stripe product named "Casper Tee (Size M)", a price, and a payment link, then saves the links into `products.json`. The size shows on Stripe's checkout and the receipt. Run it again after adding products: sizes that already have a link are skipped. Push `shop/images` to the site first, because Stripe fetches the photos by URL. Use a restricted key (Write on Products, Prices, Payment Links) and never paste it in a chat.
 
+## The bag (8 Dec 2026)
+Shoppers press **Add to bag** (any shirts, colours and sizes), then **Check out** once and pay for everything in one Stripe checkout.
+- The bag is kept in the shopper's browser (`localStorage`, key `ac-bag-v1`): product, colour, size, quantity. Never a price.
+- Check out posts the bag to agent-engine `POST /shop/checkout` (`src/shop.ts`, at `https://inbox.agentcasper.work/shop/checkout`). It reads this
+  `products.json` from the live site, prices every line itself, refuses hidden, sold-out or not-on-sale sizes, and opens one Stripe Checkout Session with
+  the same fields the payment links had (SG shipping, phone, the Delivery dropdown, promo codes). Stripe returns shoppers to `/shop/?paid=1` (bag cleared,
+  thank-you note) or `/shop/?bag=1` (bag reopened).
+- A size is sellable only while it still has a payment link in `buy`, so keep running `create_stripe_links.py` for new sizes. The links are also the
+  fallback: if the checkout server is off (no `SHOP_STRIPE_KEY`) a bag with one size goes straight to that size's link.
+- Bag orders carry `metadata.shop_id = "cart"` and `metadata.shop_cart = "<id>_<colour>_<size>:<qty>,..."`. `jersey_orders.py` counts them per jersey.
+- Locally the page posts to `http://127.0.0.1:8787/shop/checkout` instead.
+
 ## size-chart.json
 Fill in `columns` and `rows` and a "Size chart" link appears on every product. Empty rows = no link.
 ```json
