@@ -38,7 +38,7 @@
 <header><div class="bar"><a href="/">Agent Casper</a><a class="back" href="/">Back to the site</a></div></header>
 <main>
   <h1>Privacy.</h1>
-  <p class="updated">Last updated 4 December 2026.</p>
+  <p class="updated">Last updated 7 December 2026.</p>
 
   <div class="short">
     <h2>The short version</h2>
@@ -52,6 +52,7 @@
       <li>When someone new writes to you, it reads their first message once to decide whether they belong, keeps only its decision and a short reason, and asks you when it is not sure.</li>
       <li>If you use Restock Wisp, it keeps the pages you track and your Telegram chat with its bot, checks those public pages from our server, and never buys anything.</li>
       <li>If you fill in a form on form.agentcasper.work, we keep what you typed for the person who made the form. They can read it, download it and delete it.</li>
+      <li>If you RSVP or buy a ticket on Front Left (frontleft.vip), the organiser gets your name and email for their guest list. They can contact you about future events only if you tick the box that says so. Stripe takes any payment; we never see your card.</li>
       <li>We do not sell your information, use it for ads, or let anyone read your messages.</li>
       <li>Ask us to see, fix or delete what we hold, any time: <a href="mailto:delegate@agentcasper.work">delegate@agentcasper.work</a>.</li>
     </ul>
@@ -267,6 +268,35 @@
   <h3>Who else sees it</h3>
   <p>GitHub (GitHub Pages) serves the form page, and Supabase in Singapore stores the forms and answers. Both keep short technical logs, such as your IP address, to run and protect the service. To show the page, your browser also fetches fonts from Google Fonts and a code library from esm.sh.</p>
 
+  <h2>Front Left</h2>
+  <p>This part applies if you run events on Front Left (app.frontleft.vip), promote an event through its Telegram bot, or are on an event's guest list: added by a promoter, by RSVP or with a ticket from frontleft.vip.</p>
+
+  <h3>If you RSVP or buy a ticket</h3>
+  <ul>
+    <li>We keep your name, your email, the tickets you got, what you paid, and the promoter link or promo code you used. Each ticket has its own QR code and link. Anyone with the link can show the ticket, so keep it to yourself.</li>
+    <li>The organiser sees your name, email and order, and your name goes on their door list. Door staff see your name, how many are in your party and whether you have arrived, never your email.</li>
+    <li>There is a box, unticked to start, to let the organiser tell you about their future events. We record whether you ticked it, its exact wording and when. If you leave it unticked, the organiser may only use your details for this event.</li>
+    <li>Paid tickets are paid through Stripe. The money goes to the organiser's own Stripe account, and Front Left keeps a booking fee. We never see or keep your card details.</li>
+    <li>If you put a ticket up for resale and it sells, your old ticket stops working and we refund you through Stripe. The new buyer's details are kept the same way as yours.</li>
+  </ul>
+
+  <h3>If a promoter puts you on a list</h3>
+  <p>A promoter can send the organiser's bot your name, typed or in a screenshot. The organiser sees your name, party size and which promoter added you, and door staff see your name. We keep only what the promoter sends, usually just a name, and names added this way are never used for marketing.</p>
+
+  <h3>If you promote an event</h3>
+  <p>You use Front Left in Telegram, with no account. We keep your Telegram chat, name and username, the events you joined, and the names you sent. A screenshot or photo you send is read by Anthropic's Claude to pull out the names, then deleted. The organiser of each event sees what you added and who arrived.</p>
+
+  <h3>If you run events</h3>
+  <ul>
+    <li>You sign in with your email, using the same Agent Casper account as our other products. Your subscription is paid through Stripe; we keep whether it is live.</li>
+    <li>We keep your events, their guest lists, promoters, tickets and sales. To sell tickets you connect your own Stripe account. Stripe checks your identity and pays you out; we keep only your Stripe account's id and what Stripe tells us it can do.</li>
+    <li>A picture you upload for an event is checked and stored with its camera and location details removed. An event you make public appears, with its picture, on Front Left's public events page.</li>
+    <li>When you or your door staff scan tickets, the phone's camera reads the QR code on the phone itself. No camera images are sent to us.</li>
+  </ul>
+
+  <h3>Who else sees it</h3>
+  <p>The event's organiser, as described above. Telegram runs the bot chats. Anthropic (US) receives a screenshot only to read the names in it. Stripe handles payments and payouts. Supabase and Railway (both Singapore) store the records and run the app. Front Left's pages load fonts from Google Fonts.</p>
+
   <h2>Analytics and cookies</h2>
   <p>We would like to know which pages get read, so we can make the site better. For that we use Google Analytics, but only if you click Accept on the cookie notice. Until then, Google Analytics does not load and sets no cookies.</p>
   <p>If you accept, Google Analytics sets cookies in your browser and records things like the pages you visit, your device and browser, and your approximate location. Google processes this information for us. We use it to see overall patterns, not to identify you.</p>
@@ -276,7 +306,7 @@
   <p>This site loads its fonts from Google Fonts, so your browser contacts Google to fetch them whenever you open a page. This happens whether or not you accept analytics.</p>
 
   <h2>How long we keep things</h2>
-  <p>We keep a booking or an enquiry for as long as it takes to reply and follow up. If you ask us to delete it, we will. Inbox Wisp records are kept for 90 days by default, as described above. A WhatsApp message waiting to be read is kept for up to 30 minutes. Restock Wisp keeps a tracked page until you remove it or delete your account. Form answers are kept until the form's maker deletes them or the form.</p>
+  <p>We keep a booking or an enquiry for as long as it takes to reply and follow up. If you ask us to delete it, we will. Inbox Wisp records are kept for 90 days by default, as described above. A WhatsApp message waiting to be read is kept for up to 30 minutes. Restock Wisp keeps a tracked page until you remove it or delete your account. Form answers are kept until the form's maker deletes them or the form. Front Left guest lists, orders and tickets are kept until the organiser asks us to delete them or closes their account. If you are on a list, ask us and we will delete your details.</p>
 
   <h2>Your choices</h2>
   <p>You can ask us to show you what we hold about you, correct it, delete it, or stop using it. Write to <a href="mailto:delegate@agentcasper.work">delegate@agentcasper.work</a> from the email address you used, and we will get back to you as soon as we can.</p>
