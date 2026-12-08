@@ -318,19 +318,19 @@
   </ul>
 
   <h3>Screenshots and receipts</h3>
-  <p>A booking screenshot, PDF or receipt you send is read by Anthropic's Claude (US) to pull out the booking or the amounts. You choose what to add. The file is deleted as soon as it is read, and within 15 minutes if it could not be read. What was read but not added is deleted after 3 days.</p>
+  <p>A booking screenshot, PDF or receipt you send is read by Anthropic's Claude (US) to pull out the booking or the amounts. You choose what to add. The file is deleted as soon as it is read. If reading gets stuck, the file is deleted by a clean-up that runs the next time anyone sends a screenshot or opens one. What was read but not added is deleted by the same clean-up once it is 3 days old.</p>
 
   <h3>Other services</h3>
   <ul>
-    <li>Exchange rates come from open.er-api.com. It is sent only the two currency codes.</li>
+    <li>Exchange rates come from open.er-api.com. It is sent only a currency code.</li>
     <li>Once a month we search the web through Exa for the next dates of festivals on the list. Only festival names are sent, never anything about you or your Fam.</li>
     <li>Supabase and Railway (both Singapore) store the records and run the app. The pages load fonts from Google Fonts.</li>
   </ul>
 
   <h3>Deleting</h3>
   <ul>
-    <li>Something deleted in a Fam stays in Recently deleted for 30 days so it can be put back, then it is removed.</li>
-    <li>When you leave a Fam, your name, profile, payment details and what only you were on are deleted. A booking you share with others stays with them. While an expense or payment in the split names you, it has to be changed before you can leave, so nobody's balance changes.</li>
+    <li>Something deleted in a Fam goes to Recently deleted so it can be put back. Once it is 30 days old, it is removed the next time someone in the Fam opens Recently deleted.</li>
+    <li>When you leave a Fam, your name, profile, payment details, and the travel and stays only you were on are deleted. A booking you share with others stays with them. Key dates, plans and expenses you added stay in the Fam without your name. While an expense or payment in the split names you, it has to be changed before you can leave, so nobody's balance changes.</li>
     <li>When the last person leaves, the Fam and everything in it is deleted.</li>
   </ul>
 
