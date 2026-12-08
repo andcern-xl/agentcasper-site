@@ -1,1 +1,3 @@
 security: PASS privacy.html text only (no scripts, links or handlers); describes festival chat via Xava
+
+qa-checker: PASS privacy.html festival chat (Xava/XAVA DAO, only you see it, 30 days, screenshots); Medium: read clean-up runs on send or opening a read, not on opening the Fam
