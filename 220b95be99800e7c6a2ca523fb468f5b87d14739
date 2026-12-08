@@ -1,1 +1,3 @@
 qa-checker: PASS privacy VouchedBy section incl. people a member names for a reference; 1 Low (commit author shows local hostname, same as existing history)
+
+security: PASS privacy text only, no code; VouchedBy data, third parties (GitHub Pages, Google Fonts, Supabase Singapore) and deletion route stated
