@@ -317,8 +317,13 @@
     <li>If the Fam's Roots makes a share link for the Fam, anyone with the link sees the Fam's timeline with first names, without notes, booking or confirmation numbers, addresses, payment details or money. Either link can be stopped at any time.</li>
   </ul>
 
-  <h3>Screenshots and receipts</h3>
-  <p>A booking screenshot, PDF or receipt you send is read by Anthropic's Claude (US) to pull out the booking or the amounts. You choose what to add. The file is deleted as soon as it is read. If reading gets stuck, the file is deleted by a clean-up that runs the next time anyone sends a screenshot or opens one. What was read but not added is deleted by the same clean-up once it is 3 days old.</p>
+  <h3>Chat, screenshots and receipts</h3>
+  <ul>
+    <li><strong>Chat:</strong> what you type in the chat is sent with your Fam's timeline (what, when, where and who: cities, venues and the places of plans, but not notes, stay addresses, booking or confirmation numbers, or payment details) to Anthropic's Claude (US), through Xava Inference, a service that passes it on. Xava says it keeps only billing details, not the messages. The flights, stays, dates and plans the chat finds are saved to the Fam as yours, and you can change or delete them.</li>
+    <li><strong>Who sees the chat:</strong> only you. Others in the Fam see what it saved, like anything else you add.</li>
+    <li><strong>How long:</strong> chat messages are deleted after 30 days, and when you leave the Fam.</li>
+    <li><strong>Screenshots:</strong> a booking screenshot or PDF is read by Anthropic's Claude (US), and the bookings in it are saved to the Fam as yours. A receipt fills in an expense for you to check and save. The file is deleted as soon as it is read. If reading gets stuck, the file is deleted by a clean-up that runs the next time anyone sends a screenshot or opens the Fam. What was read but not saved is deleted by the same clean-up once it is 3 days old.</li>
+  </ul>
 
   <h3>Other services</h3>
   <ul>
