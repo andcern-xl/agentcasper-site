@@ -1,1 +1,3 @@
 security: PASS two text phrases in privacy.html, no scripts or links
+
+qa-checker: PASS privacy.html screenshot clean-up timing (send or open a read) and flight numbers in chat timeline match agent-engine-festival 6d3e95a; HTML well-formed
