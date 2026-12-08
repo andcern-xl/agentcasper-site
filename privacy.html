@@ -303,7 +303,7 @@
   <p>This part applies if you buy from the shop (agentcasper.work/shop).</p>
   <ul>
     <li>Your bag is kept in your own browser. It holds only which shirts, colours, sizes and how many.</li>
-    <li>When you press Check out, the bag goes to our server (Railway, Singapore), which works out the price from the shop's list and opens a Stripe checkout. Our server keeps no copy of the bag. To stop repeated attempts, it remembers your internet address for up to an hour, in memory only.</li>
+    <li>When you press Check out, the bag goes to our server (Railway, Singapore), which works out the price from the shop's list and opens a Stripe checkout. Our server keeps no copy of the bag. To stop repeated attempts, it remembers your internet address in memory only, never on disk, and forgets it when the server restarts.</li>
     <li>Stripe takes your name, email, phone, address and payment on its own page and sends us the order. We never see or keep your card details. See <a href="https://stripe.com/privacy">Stripe's privacy policy</a>.</li>
   </ul>
 
