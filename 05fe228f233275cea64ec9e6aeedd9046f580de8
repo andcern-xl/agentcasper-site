@@ -1,0 +1,1 @@
+qa-checker: PASS privacy FL GA text; private /t /f /j /g /s pages never load GA (a15a72e); medium: app.frontleft.vip public routes still load GA until the app-host guard ships (fixed in engine 520f5de, text in 7e6d708)
