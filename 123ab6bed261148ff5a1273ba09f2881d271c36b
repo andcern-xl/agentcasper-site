@@ -1,0 +1,1 @@
+qa-checker: BLOCK privacy FL GA text; enhanced measurement (form_destination/link_url) can send ticket tokens and Fam codes unless off in GA stream; app.frontleft.vip public routes also load GA
