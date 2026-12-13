@@ -1,1 +1,3 @@
 security: PASS website origin/main 78921d6..a3aaab2: static apps card + new /apps/event-wisp page; no forms, no new scripts or third parties (same consent.js, fonts, Calendly as other pages), all target=_blank have rel=noopener, no secrets; no dependencies to audit
+
+qa-checker: PASS website 78921d6..a3aaab2: Event Wisp card + /apps/event-wisp; claims match engine source; Medium: Split free on event-wisp vs $5 Splitsie on /apps; Low: stray .cost border, 'from $50' meta
