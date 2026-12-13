@@ -1,0 +1,1 @@
+security: PASS website origin/main 78921d6..a3aaab2: static apps card + new /apps/event-wisp page; no forms, no new scripts or third parties (same consent.js, fonts, Calendly as other pages), all target=_blank have rel=noopener, no secrets; no dependencies to audit
