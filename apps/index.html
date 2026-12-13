@@ -193,6 +193,8 @@
   .case { display: flex; flex-direction: column; }
   .case > .pill { align-self: flex-start; }
   .case .feat { border-top: 1px solid rgba(0,0,0,.08); }
+  .case p.price { margin: 10px 0 14px; font: 600 18px/1.4 var(--display); letter-spacing: -.01em; color: var(--obsidian); }
+  .case p.price small { display: block; margin-top: 4px; font: 500 14px/1.4 var(--ui); color: var(--charcoal); }
   .case p.status { margin-top: auto !important; padding-top: 22px; font: 600 14px var(--display); color: var(--obsidian) !important; }
   .grid.two-up { grid-template-columns: repeat(2, 1fr); }
   .grid.one-up { grid-template-columns: minmax(0, 720px); justify-content: center; }
@@ -319,18 +321,20 @@
     <div class="grid two-up">
       <div class="card case">
         <span class="pill"><svg class="i"><use href="#i-plane"/></svg>App</span>
-        <h3>Front Left: guest lists, tickets and festival plans</h3>
+        <h3>Event Wisp: guest lists, tickets and festival plans</h3>
+        <p class="price">$50 USD a month per organiser<small>Buyers pay S$1.99 per paid ticket. No fee on free RSVP. Festival planning is free.</small></p>
         <p>Organisers run the guest list, ticket sales and the door in one place. Festival-goers plan the trip and split costs with their group.</p>
-        <ul class="feat"><li>Your own event page with a poster, free RSVP or paid tickets</li><li>Early bird and door prices, promo codes, and a sales link per promoter</li><li>Ticket money goes to your own Stripe account</li><li>Promoters send names or a screenshot to a Telegram bot, with a set number of heads each</li><li>Door staff scan QR tickets and search guest list names on any phone</li><li>An organiser app with sales and check-ins as they happen, and a CSV download</li><li>Festival groups share one timeline for flights, stays and key dates, with no account</li><li>Split tickets, rooms and rides and see who owes whom</li></ul>
-        <p class="status">Live. Organisers pay $50 USD a month. Festival planning is free.</p>
-        <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" href="https://frontleft.vip" target="_blank" rel="noopener">See how Front Left works</a><a class="btn outline" href="https://festival.frontleft.vip" target="_blank" rel="noopener">Plan a festival</a></p>
+        <ul class="feat"><li>Your own event page with a poster, free RSVP or paid tickets</li><li>Early bird and door prices, promo codes, and a sales link per promoter</li><li>Promoters send names or a screenshot to a Telegram bot</li><li>Door staff scan QR tickets and search names on any phone</li><li>An organiser app with sales and check-ins as they happen</li><li>Festival groups share one timeline and split costs, with no account</li></ul>
+        <p class="status">Live.</p>
+        <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" href="/apps/event-wisp/">See Event Wisp</a><a class="btn outline" href="https://festival.frontleft.vip" target="_blank" rel="noopener">Plan a festival</a></p>
       </div>
       <div class="card case">
         <span class="pill"><svg class="i"><use href="#i-db"/></svg>App</span>
         <h3>Splitsie: split bills and track shared money</h3>
+        <p class="price">$5 USD a month<small>For each group.</small></p>
         <p>Share costs with a group without anyone making an account. Join with a six-letter code and pick your name.</p>
         <ul class="feat"><li>Log who paid and who shares each expense, with proof photos</li><li>Snap a receipt and the details fill in for you</li><li>Split by item, with tax and service shared out fairly</li><li>Foreign-currency expenses at live exchange rates</li><li>Settle up in the fewest payments</li><li>Joint accounts, savings and a monthly recap for couples and households</li></ul>
-        <p class="status">Live. $5 USD a month.</p>
+        <p class="status">Live.</p>
         <p style="margin-top:14px"><a class="btn primary" href="https://split.frontleft.group" target="_blank" rel="noopener">Open Splitsie</a></p>
       </div>
     </div>
