@@ -1,1 +1,3 @@
 security: PASS website 78921d6..780fa15: fix commit changes copy, one CSS rule removed, one link now festival.frontleft.vip (noopener); no scripts, forms, third parties or secrets added
+
+qa-checker: PASS website 78921d6..780fa15: Event Wisp card + /apps/event-wisp; claims match engine source; split now the free Fam split (no Splitsie price clash); .cost leftover rule and 'from' removed; privacy '(Event Wisp)' Low deferred
