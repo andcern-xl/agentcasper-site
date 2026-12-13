@@ -1,1 +1,3 @@
 security: PASS privacy text only (VouchedBy section rebased onto 60540b1), no code, deps or new links; third parties stated
+
+qa-checker: PASS privacy VouchedBy section rebased on main, patch-identical to 8 Dec pass; Medium: updated date still 12 Dec
