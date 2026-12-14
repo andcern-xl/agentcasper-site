@@ -1,1 +1,3 @@
 security: PASS website 1660588..6911673 (rebase of 780fa15 onto new main, apps/ files identical): no forms, no new scripts or third parties, all _blank links noopener, no secrets
+
+qa-checker: PASS website 1660588..6911673: rebase of 780fa15 onto new main, apps/ files identical; Event Wisp card + /apps/event-wisp, claims match engine source
