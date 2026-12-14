@@ -1,1 +1,3 @@
 security: PASS privacy line: personal share link shows plan places (matches agent-engine 17523b0).
+
+qa-checker: PASS privacy.html personal share link line matches /s/ (plans with where they are; stay addresses, plan details, notes, refs, other names hidden); HTML balanced
