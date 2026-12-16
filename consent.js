@@ -14,7 +14,7 @@
   function get() {
     try {
       var r = JSON.parse(localStorage.getItem(KEY) || "null");
-      if (!r || r.v !== VERSION || (r.c !== "yes" && r.c !== "no") || !(Date.now() - r.t < MAX_AGE)) return null;
+      if (!r || r.v !== VERSION || (r.c !== "yes" && r.c !== "no") || !(Date.now() - r.t < MAX_AGE) || r.t > Date.now() + 864e5) return null;
       return r.c;
     } catch (e) { return null; }
   }
@@ -38,6 +38,10 @@
   function stopGA() {
     window["ga-disable-" + ID] = true;
     window.gtag("consent", "update", { analytics_storage: "denied" });
+    wipe();
+  }
+  // Removes GA's cookies. Also runs when a saved choice has lapsed (over 12 months, older notice), before asking again.
+  function wipe() {
     var host = location.hostname.replace(/^www\./, "");
     document.cookie.split(";").forEach(function (c) {
       var n = c.split("=")[0].trim();
@@ -83,7 +87,7 @@
     if (c === "yes") loadGA();
     else if (c === "no") stopGA();
     else if (navigator.globalPrivacyControl === true) stopGA();
-    else show();
+    else { wipe(); show(); }
     document.addEventListener("click", function (e) {
       var t = e.target && e.target.closest && e.target.closest("[data-cookie-settings]");
       if (t) { e.preventDefault(); show(); }
