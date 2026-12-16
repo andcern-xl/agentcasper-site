@@ -1,1 +1,3 @@
 security: PASS removes one pop-up line, two CSS values; no scripts, links or data added
+
+qa-checker: PASS pop-up approval line removed (3 general points), h2 margin 22px, sky gradient behind phone banner; range 0c06f0f..cf58758 shippable
