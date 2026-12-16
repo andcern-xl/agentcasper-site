@@ -38,7 +38,7 @@
 <header><div class="bar"><a href="/">Agent Casper</a><a class="back" href="/">Back to the site</a></div></header>
 <main>
   <h1>Privacy.</h1>
-  <p class="updated">Last updated 14 December 2026.</p>
+  <p class="updated">Last updated 17 December 2026.</p>
 
   <div class="short">
     <h2>The short version</h2>
@@ -52,7 +52,7 @@
       <li>When someone new writes to you, it reads their first message once to decide whether they belong, keeps only its decision and a short reason, and asks you when it is not sure.</li>
       <li>If you use Restock Wisp, it keeps the pages you track and your Telegram chat with its bot, checks those public pages from our server, and never buys anything.</li>
       <li>If you fill in a form on form.agentcasper.work, we keep what you typed for the person who made the form. They can read it, download it and delete it.</li>
-      <li>If you RSVP or buy a ticket on Front Left (frontleft.vip), the organiser gets your name and email for their guest list. They can contact you about future events only if you tick the box that says so. Stripe takes any payment; we never see your card.</li>
+      <li>If you RSVP or buy a ticket on Front Left (frontleft.vip), the organiser gets your name and email for their guest list. They can contact you about future events only if you tick the box that says so. We email you if the event changes or is cancelled, and send reminders and the organiser's messages only if you tick the box for those. Stripe takes any payment; we never see your card.</li>
       <li>If you join VouchedBy (vouchedby.app) or answer a reference about a member, we keep what you tell us to run the circle. The member never sees who wrote a reference.</li>
       <li>We do not sell your information, use it for ads, or let anyone read your messages.</li>
       <li>Ask us to see, fix or delete what we hold, any time: <a href="mailto:delegate@agentcasper.work">delegate@agentcasper.work</a>.</li>
@@ -304,7 +304,11 @@
     <li>Paid tickets are paid through Stripe. The money goes to the organiser's own Stripe account, and Front Left keeps a booking fee (and, for a ticket bought through an ambassador's link, the ambassador's share). We never see or keep your card details.</li>
     <li>If you buy through a Front Left ambassador's link, we record which ambassador it was on your order, so we can pay them their share. The ambassador sees only how many tickets they sold, never your name or email.</li>
     <li>If you put a ticket up for resale and it sells, your old ticket stops working and we refund you through Stripe. The new buyer's details are kept the same way as yours.</li>
-    <li>When you RSVP or your payment goes through, we email your tickets from tickets@frontleft.vip, and if a ticket you put up for resale sells, we email you to say so. Front Left sends no newsletters or marketing emails.</li>
+    <li>When you RSVP or your payment goes through, we email your tickets from tickets@frontleft.vip, and if a ticket you put up for resale sells, we email you to say so.</li>
+    <li>If the organiser changes the event's date, time or place, or cancels it, we email everyone holding a ticket.</li>
+    <li>There is a second box, also unticked to start, for reminders and messages about this event. If you tick it, we email you a day and 2 hours before the event, and pass on the organiser's messages about it (at most 3 a day). We record whether you ticked it, its exact wording and when.</li>
+    <li>Every one of these emails has a link to your email settings, where you can turn reminders and messages off. Your email app's unsubscribe button turns them off too. We keep a record of each email we send you (what kind, when, and whether it went through).</li>
+    <li>Front Left sends no newsletters or marketing emails.</li>
     <li>To have your details deleted, write to <a href="mailto:delegate@agentcasper.work">delegate@agentcasper.work</a>. We delete your name and email and keep only anonymous counts and the payment records the law requires.</li>
   </ul>
 
@@ -326,10 +330,20 @@
     <li>We keep your events, their guest lists, promoters, tickets and sales. To sell tickets you connect your own Stripe account. Stripe checks your identity and pays you out; we keep only your Stripe account's id and what Stripe tells us it can do.</li>
     <li>A picture you upload for an event is checked and stored with its camera and location details removed. An event you make public appears, with its picture, on Front Left's public events page.</li>
     <li>When you or your door staff scan tickets, the phone's camera reads the QR code on the phone itself. No camera images are sent to us.</li>
+    <li>If you link Telegram, we message you there when guests RSVP: each one, a daily summary at 10am, or off. You choose in Settings.</li>
+    <li>Messages you send to your guests are kept with the event, with who sent them and when.</li>
+  </ul>
+
+  <h3>If you cohost an event</h3>
+  <ul>
+    <li>The organiser adds you by typing your email. We email you a sign-in link and keep your email, the name you give, who added you and when you joined.</li>
+    <li>Your name shows as one of the hosts on the event's public page.</li>
+    <li>You can edit the event, manage its tickets, door and guest list, and message its guests. You see the guests' names and emails. You never see sales, payouts or the organiser's other events.</li>
+    <li>The organiser can remove you at any time, and your access ends straight away.</li>
   </ul>
 
   <h3>Who else sees it</h3>
-  <p>The event's organiser, as described above. Telegram runs the bot chats. Anthropic (US) receives a screenshot only to read the names in it. Stripe handles payments and payouts. Resend (a US company, sending from its Tokyo servers) sends the ticket emails and sees your email address and what the email says. Supabase and Railway (both Singapore) store the records and run the app. Front Left's pages load fonts from Google Fonts.</p>
+  <p>The event's organiser and cohosts, as described above. Telegram runs the bot chats. Anthropic (US) receives a screenshot only to read the names in it. Stripe handles payments and payouts. Resend (a US company, sending from its Tokyo servers) sends Front Left's emails and sees your email address and what the email says. Supabase and Railway (both Singapore) store the records and run the app. Front Left's pages load fonts from Google Fonts.</p>
 
   <h3 id="front-left-analytics">Google Analytics on Front Left</h3>
   <ul>
