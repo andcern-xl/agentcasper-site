@@ -1,1 +1,3 @@
 qa-checker: PASS agentcasper.work consent.js: storage listener, No thanks in another tab stops GA here, any valid choice closes the notice (AGE-54)
+
+security: PASS 3b47082 storage listener only stops GA or closes the notice; static site, no dependencies
