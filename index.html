@@ -210,6 +210,19 @@
     header.open .burger i::before { top: 0; transform: rotate(45deg); }
     header.open .burger i::after { top: 0; transform: rotate(-45deg); }
   }
+  /* Explore pop-up: what makes the wisps different, then on to the marketplace */
+  dialog.usp { width: min(520px, calc(100vw - 32px)); border: 0; border-radius: 18px; padding: 40px; box-shadow: 0 30px 80px rgba(16,55,132,.25); color: var(--obsidian); }
+  dialog.usp::backdrop { background: rgba(7,7,9,.45); }
+  dialog.usp h2 { text-align: left; font-size: 30px; margin: 0 0 8px; max-width: none; }
+  dialog.usp .lead { color: var(--charcoal); margin: 0 0 22px; }
+  dialog.usp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  dialog.usp li { display: grid; grid-template-columns: 20px 1fr; column-gap: 14px; }
+  dialog.usp li svg.i { width: 20px; height: 20px; margin-top: 2px; }
+  dialog.usp li b { display: block; font-weight: 600; letter-spacing: -.02em; }
+  dialog.usp li span { color: var(--charcoal); font-size: 16px; }
+  dialog.usp .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+  dialog.usp .x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; color: var(--charcoal); border-radius: 10px; }
+  @media (max-width: 760px) { dialog.usp { padding: 30px 24px; } }
 </style>
 <script src="motion.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -242,6 +255,7 @@
       Agent Casper
     </a>
     <nav class="links" id="site-nav">
+      <a href="/marketplace/">Marketplace</a>
       <a href="#services">Wisps</a>
       <a href="/apps">Custom apps</a>
       <a class="about" href="#products">Why Casper</a>
@@ -261,7 +275,7 @@
     <h1>Meet Agent Casper. He solves your problems.</h1>
     <p class="lede">Casper is a friendly ghost who <b>adapts to your business</b>.<br><b>1 agent, many wisps</b> (subagents)<br><em class="egg">like the soot sprites in Spirited Away</em><br>He learns your pain points and <b>solves them for you</b>.</p>
     <div class="actions">
-      <a class="btn primary" href="#services">Deploy a Wisp</a>
+      <a class="btn primary" href="/marketplace/" data-explore>Explore</a>
     </div>
   </div>
 </section>
@@ -414,6 +428,18 @@
 </section>
 
 </main>
+<dialog class="usp" id="usp" aria-labelledby="usp-title">
+  <button class="x" type="button" aria-label="Close" data-close>&times;</button>
+  <h2 id="usp-title">How wisps work</h2>
+  <p class="lead">Every wisp and app in the marketplace works this way.</p>
+  <ul>
+    <li><svg class="i"><use href="#i-clock"/></svg><div><b>They run on a schedule.</b><span>You don't have to ask. The work is ready when you sit down.</span></div></li>
+    <li><svg class="i"><use href="#i-loop"/></svg><div><b>They learn from your results.</b><span>Each round starts from what worked last time.</span></div></li>
+    <li><svg class="i"><use href="#i-eye"/></svg><div><b>You approve what goes out.</b><span>Wisps do the groundwork. You make the call.</span></div></li>
+    <li><svg class="i"><use href="#i-link"/></svg><div><b>They use the apps you have.</b><span>WhatsApp, Telegram, Gmail and your calendar.</span></div></li>
+  </ul>
+  <div class="row"><a class="btn primary" href="/marketplace/">See the marketplace</a><button class="btn outline" type="button" data-close>Close</button></div>
+</dialog>
 
 <footer>
   <div class="wrap">
@@ -422,6 +448,18 @@
   </div>
 </footer>
 <script src="consent.js"></script>
+<script>
+  // Explore opens the pop-up first. Without JavaScript (or without <dialog>) the button goes straight to the marketplace.
+  (function () {
+    var d = document.getElementById("usp");
+    if (!d || typeof d.showModal !== "function") return;
+    [].forEach.call(document.querySelectorAll("[data-explore]"), function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); d.showModal(); });
+    });
+    [].forEach.call(d.querySelectorAll("[data-close]"), function (b) { b.addEventListener("click", function () { d.close(); }); });
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+  })();
+</script>
 
 <script>
   // Persona tabs: reword the agent cards and show that persona's before and after.
