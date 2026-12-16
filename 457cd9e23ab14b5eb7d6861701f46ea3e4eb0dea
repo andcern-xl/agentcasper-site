@@ -1,0 +1,1 @@
+security: PASS consent.js hardening (same rules as Front Left; signals and ad personalisation off; ? and # cut from page_location), Cookie settings on pay/terms/trust, privacy Analytics section; no new endpoints, textContent only. Open accuracy item, not security: retention line verified only for the Front Left GA property; agentcasper.work sends to G-2M4GX5N3X6 outside it
