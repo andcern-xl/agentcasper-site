@@ -1,1 +1,3 @@
 qa-checker: PASS Splitsie buttons to split.frontleft.vip; no old links left; Medium (open): card shows $5/month while billing is off
+
+security: PASS two href changes to https://split.frontleft.vip (our own host, valid cert, rel=noopener kept); no scripts, data or third parties added
