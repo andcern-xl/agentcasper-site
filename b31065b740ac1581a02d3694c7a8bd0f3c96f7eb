@@ -1,1 +1,3 @@
 security: PASS copy and CSS changes, one same-origin image; no scripts loaded, no innerHTML, no new links or third parties, no data collected
+
+qa-checker: BLOCK marketplace hero h1 white over banner art unreadable (1.0-1.5:1, ghost behind it at 390px); earlier fixes confirmed
