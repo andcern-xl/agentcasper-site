@@ -224,7 +224,8 @@
   @media (max-width: 1080px) { .grid.three-up { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 760px) { .grid.three-up { grid-template-columns: 1fr; } }
   .hero.banner { background: url("/images/marketplace-banner.jpg") center / cover no-repeat, var(--sky); }
-  @media (max-width: 760px) { .hero.banner { background-position: 12% center, 0 0; } }
+  .hero.banner h1 { color: var(--obsidian); text-shadow: none; }
+  @media (max-width: 760px) { .hero.banner { background-image: url("/images/marketplace-banner-1200.jpg"); background-position: 50% center; } }
 </style>
 <script src="/motion.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -275,7 +276,7 @@
   <div class="wrap">
     <span class="pill">Marketplace</span>
     <h1>Every wisp and app.</h1>
-    <p>A wisp is an AI helper that does one job for you, like reading your inbox or finding people to contact. Casper is the agent. Wisps are his helpers. Prices in USD.</p>
+    <p>A wisp is an AI helper that does one job for you, like reading your inbox or finding people to contact. Casper is the agent and wisps work for him. Prices in USD.</p>
     <div class="actions"><a class="btn primary" href="#wisps">Wisps</a><a class="btn onsky" href="#apps">Apps</a></div>
   </div>
 </section>
