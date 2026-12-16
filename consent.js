@@ -92,6 +92,13 @@
       var t = e.target && e.target.closest && e.target.closest("[data-cookie-settings]");
       if (t) { e.preventDefault(); show(); }
     });
+    // A choice made in another tab: No thanks there stops GA here at once; either answer closes this tab's notice.
+    window.addEventListener("storage", function (e) {
+      if (e.key !== KEY) return;
+      var now = get();
+      if (now) close();
+      if (now !== "yes") stopGA();
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
