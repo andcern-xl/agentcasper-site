@@ -206,7 +206,7 @@
   .burger i, .burger i::before, .burger i::after { display: block; width: 20px; height: 2px; background: var(--obsidian); border-radius: 2px; position: relative; content: ""; transition: transform .2s, background .2s, top .2s; }
   .burger i::before { position: absolute; top: -6px; left: 0; }
   .burger i::after { position: absolute; top: 6px; left: 0; }
-  @media (max-width: 1000px) {
+  @media (max-width: 1080px) {
     .nav { grid-template-columns: 1fr auto; }
     .nav .right .btn { display: none; }
     .burger { display: inline-flex; }
@@ -368,7 +368,7 @@
   b.addEventListener('click', function () { set(!h.classList.contains('open')); });
   n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-  window.addEventListener('resize', function () { if (window.innerWidth > 1000) set(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1080) set(false); });
 })();
 </script>
 </body>

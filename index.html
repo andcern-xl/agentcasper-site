@@ -198,7 +198,7 @@
   .burger i, .burger i::before, .burger i::after { display: block; width: 20px; height: 2px; background: var(--obsidian); border-radius: 2px; position: relative; content: ""; transition: transform .2s, background .2s, top .2s; }
   .burger i::before { position: absolute; top: -6px; left: 0; }
   .burger i::after { position: absolute; top: 6px; left: 0; }
-  @media (max-width: 1000px) {
+  @media (max-width: 1080px) {
     .nav { grid-template-columns: 1fr auto; }
     .nav .right .btn { display: none; }
     .burger { display: inline-flex; }
@@ -431,11 +431,11 @@
 <dialog class="usp" id="usp" aria-labelledby="usp-title">
   <button class="x" type="button" aria-label="Close" data-close>&times;</button>
   <h2 id="usp-title">How wisps work</h2>
-  <p class="lead">Every wisp and app in the marketplace works this way.</p>
+  <p class="lead">Every wisp works this way.</p>
   <ul>
     <li><svg class="i"><use href="#i-clock"/></svg><div><b>They run on a schedule.</b><span>You don't have to ask. The work is ready when you sit down.</span></div></li>
     <li><svg class="i"><use href="#i-loop"/></svg><div><b>They learn from your results.</b><span>Each round starts from what worked last time.</span></div></li>
-    <li><svg class="i"><use href="#i-eye"/></svg><div><b>You approve what goes out.</b><span>Wisps do the groundwork. You make the call.</span></div></li>
+    <li><svg class="i"><use href="#i-eye"/></svg><div><b>You approve what goes to clients.</b><span>Wisps do the groundwork. You make the call. The Reddit Wisp posts on its own for now.</span></div></li>
     <li><svg class="i"><use href="#i-link"/></svg><div><b>They use the apps you have.</b><span>WhatsApp, Telegram, Gmail and your calendar.</span></div></li>
   </ul>
   <div class="row"><a class="btn primary" href="/marketplace/">See the marketplace</a><button class="btn outline" type="button" data-close>Close</button></div>
@@ -457,7 +457,11 @@
       a.addEventListener("click", function (e) { e.preventDefault(); d.showModal(); });
     });
     [].forEach.call(d.querySelectorAll("[data-close]"), function (b) { b.addEventListener("click", function () { d.close(); }); });
-    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+    d.addEventListener("click", function (e) {
+      if (e.target !== d) return;
+      var r = d.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+    });
   })();
 </script>
 
@@ -506,7 +510,7 @@
   b.addEventListener('click', function () { set(!h.classList.contains('open')); });
   n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-  window.addEventListener('resize', function () { if (window.innerWidth > 1000) set(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1080) set(false); });
 })();
 </script>
 </body>

@@ -206,7 +206,7 @@
   .burger i, .burger i::before, .burger i::after { display: block; width: 20px; height: 2px; background: var(--obsidian); border-radius: 2px; position: relative; content: ""; transition: transform .2s, background .2s, top .2s; }
   .burger i::before { position: absolute; top: -6px; left: 0; }
   .burger i::after { position: absolute; top: 6px; left: 0; }
-  @media (max-width: 1000px) {
+  @media (max-width: 1080px) {
     .nav { grid-template-columns: 1fr auto; }
     .nav .right .btn { display: none; }
     .burger { display: inline-flex; }
@@ -221,8 +221,10 @@
   .case .feat { margin-bottom: 0; }
   .case .actions { margin-top: auto; padding-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; }
   .grid.three-up { grid-template-columns: repeat(3, 1fr); }
-  @media (max-width: 1000px) { .grid.three-up { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 1080px) { .grid.three-up { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 760px) { .grid.three-up { grid-template-columns: 1fr; } }
+  .hero.banner { background: url("/images/marketplace-banner.jpg") center / cover no-repeat, var(--sky); }
+  @media (max-width: 760px) { .hero.banner { background-position: 12% center, 0 0; } }
 </style>
 <script src="/motion.js"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -269,11 +271,11 @@
 
 <main id="top">
 
-<section class="hero" style="padding:96px 0 104px">
+<section class="hero banner" style="padding:96px 0 104px">
   <div class="wrap">
     <span class="pill">Marketplace</span>
     <h1>Every wisp and app.</h1>
-    <p>Prices in USD. Pick one and start, or book a time to set it up with us.</p>
+    <p>A wisp is an AI helper that does one job for you, like reading your inbox or finding people to contact. Casper is the agent. Wisps are his helpers. Prices in USD.</p>
     <div class="actions"><a class="btn primary" href="#wisps">Wisps</a><a class="btn onsky" href="#apps">Apps</a></div>
   </div>
 </section>
@@ -281,7 +283,7 @@
 <section class="block gray" id="wisps">
   <div class="wrap">
     <h2>Wisps</h2>
-    <p class="sub">Each wisp does one job for you on a schedule. You approve what it sends.</p>
+    <p class="sub">Each wisp does one job for you on a schedule.</p>
     <div class="grid three-up">
       <div class="card case">
         <span class="pill"><svg class="i"><use href="#i-mail"/></svg>Wisp</span>
@@ -310,7 +312,7 @@
       <div class="card case">
         <span class="pill"><svg class="i"><use href="#i-chat"/></svg>Wisp</span>
         <h3>Reddit Wisp</h3>
-        <p class="price">Price on a call<small>Set up with you.</small></p>
+        <p class="price">Price on a call<small>Set up with you. Posts on its own for now.</small></p>
         <p>Finds Reddit threads where your buyers ask questions, and writes and posts replies.</p>
         <ul class="feat"><li>Picks the subreddits and threads worth your time</li><li>Reads the thread and its comments first</li><li>Writes the reply and posts it</li><li>Tracks results and flags likely customers</li></ul>
         <p class="actions"><a class="btn primary" href="https://calendly.com/agentcasper" target="_blank" rel="noopener">Book a time</a></p>
@@ -386,7 +388,7 @@
   b.addEventListener('click', function () { set(!h.classList.contains('open')); });
   n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-  window.addEventListener('resize', function () { if (window.innerWidth > 1000) set(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1080) set(false); });
 })();
 </script>
 </body>
