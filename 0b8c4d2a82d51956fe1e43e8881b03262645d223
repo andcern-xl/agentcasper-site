@@ -1,1 +1,3 @@
 security: PASS static pages only (marketplace page, Explore pop-up); no dependencies, no new endpoints or data collection, no innerHTML, external links rel=noopener, no third party added, $200 friend link removed
+
+qa-checker: PASS marketplace page + Explore pop-up; 2 Medium copy findings (approval line vs Reddit Wisp), 2 Low (dialog padding click closes, nav crowding 1001-1080px)
