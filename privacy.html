@@ -38,28 +38,26 @@
 <header><div class="bar"><a href="/">Agent Casper</a><a class="back" href="/">Back to the site</a></div></header>
 <main>
   <h1>Privacy.</h1>
-  <p class="updated">Last updated 7 December 2026.</p>
+  <p class="updated">Last updated 12 November 2026.</p>
 
   <div class="short">
     <h2>The short version</h2>
     <ul>
       <li>If you book a time with us, Calendly collects the details you enter and shares them with us so we can meet you.</li>
       <li>We use Google Analytics only if you accept it. If you say no, it never loads.</li>
-      <li>If you use Inbox Wisp and connect Google, it reads mail only from the people you choose, and only to rank what needs you. We drop the email text as soon as it has been read.</li>
+      <li>If you use Inbox Wisp and connect Google or Outlook, it reads mail only from the people you choose, and only to rank what needs you. We drop the email text as soon as it has been read.</li>
       <li>If you link WhatsApp, it only listens. It never sends a message, reads a group only if you choose it, and drops the text of a chat as soon as it has been read.</li>
       <li>If you link your Telegram chats, it only reads the chats you choose and never sends a message from your account.</li>
       <li>Each evening it reads what you typed to the Telegram bot, to keep the few things worth remembering. It tells nobody, and you can read and delete them in your notes.</li>
       <li>When someone new writes to you, it reads their first message once to decide whether they belong, keeps only its decision and a short reason, and asks you when it is not sure.</li>
       <li>If you use Restock Wisp, it keeps the pages you track and your Telegram chat with its bot, checks those public pages from our server, and never buys anything.</li>
-      <li>If you fill in a form on form.agentcasper.work, we keep what you typed for the person who made the form. They can read it, download it and delete it.</li>
-      <li>If you RSVP or buy a ticket on Front Left (frontleft.vip), the organiser gets your name and email for their guest list. They can contact you about future events only if you tick the box that says so. Stripe takes any payment; we never see your card.</li>
       <li>We do not sell your information, use it for ads, or let anyone read your messages.</li>
       <li>Ask us to see, fix or delete what we hold, any time: <a href="mailto:delegate@agentcasper.work">delegate@agentcasper.work</a>.</li>
     </ul>
   </div>
 
   <h2>Who we are</h2>
-  <p>Agent Casper runs this website, Inbox Wisp (a personal inbox assistant), Restock Wisp (restock alerts on Telegram), Forms (forms you can fill in at form.agentcasper.work) and Front Left (guest lists and tickets for events, frontleft.vip). If you have a question about your information, write to <a href="mailto:delegate@agentcasper.work">delegate@agentcasper.work</a>.</p>
+  <p>Agent Casper runs this website, Inbox Wisp (a personal inbox assistant) and Restock Wisp (restock alerts on Telegram). If you have a question about your information, write to <a href="mailto:delegate@agentcasper.work">delegate@agentcasper.work</a>.</p>
 
   <h2>Booking a time with us</h2>
   <p>The "Book a time" buttons on this site open our Calendly page, which is run by Calendly, not by us. Calendly asks for your name, your email and anything else you choose to type, and tells us what you booked. We use it to meet you and to follow up on that conversation, and for nothing else. How Calendly handles it is covered in <a href="https://calendly.com/privacy">Calendly's privacy notice</a>. You do not have to book anything to read the site.</p>
@@ -137,7 +135,7 @@
   </ul>
 
   <h3>How we protect it</h3>
-  <p>Your Google sign-in token, your Apple app-specific password and your saved WhatsApp and Telegram logins are stored encrypted. Your notes, what Inbox Wisp has learned about you, and the short note it keeps on each sender are also encrypted in our database, with a separate key for each account, so they cannot be read by browsing it. When our support tools open them, for example to help you with a problem, it is written down first with the reason, and you can see it in Settings under Plan and usage (Who has looked at your data). Message subjects and summaries are not encrypted this way yet. Each person's records can only be read by that person's own login. Connections use HTTPS. We never show your sign-in token or your own AI key back to you, or write them to logs.</p>
+  <p>Your Google and Microsoft sign-in tokens, your Apple app-specific password and your saved WhatsApp and Telegram logins are stored encrypted. Your notes, what Inbox Wisp has learned about you, and the short note it keeps on each sender are also encrypted in our database, with a separate key for each account, so they cannot be read by browsing it. When our support tools open them, for example to help you with a problem, it is written down first with the reason, and you can see it in Settings under Plan and usage (Who has looked at your data). Message subjects and summaries are not encrypted this way yet. Each person's records can only be read by that person's own login. Connections use HTTPS. We never show your sign-in token or your own AI key back to you, or write them to logs.</p>
 
   <h3>Your control</h3>
   <ul>
@@ -152,6 +150,38 @@
 
   <h3>Google's rules</h3>
   <p>Agent Casper's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+  <h2>Inbox Wisp and your Outlook mail</h2>
+  <p>This part applies if you connect a Microsoft account (Outlook, Microsoft 365, a work or school account, or Outlook.com) to Inbox Wisp. You sign in on Microsoft's own page.</p>
+
+  <h3>What it asks Microsoft for</h3>
+  <ul>
+    <li>Your email address and name, to know which account is yours.</li>
+    <li>Read-only access to your mail (the Mail.Read permission). It cannot send, move, delete or mark anything in your mailbox.</li>
+    <li>Permission to stay connected (offline_access), so it can check new mail without you signing in each time.</li>
+    <li>It does not ask for your Outlook calendar, contacts or files.</li>
+  </ul>
+  <p>Some companies require their IT admin to approve an app once before staff can connect it. If yours does, Microsoft says so on its sign-in page.</p>
+
+  <h3>What it does with your mail</h3>
+  <ul>
+    <li>It reads Outlook mail the same way as Gmail mail, described under "What it does with your mail" above: only mail from the people you choose, each message read once and its text deleted, and the same things kept for the same time.</li>
+    <li>When you first connect, it takes a one-time look at up to 200 messages you received in the last 90 days, and the To line of mail you sent, so you can pick people. It asks Microsoft only for the sender, the subject, the time and the message headers. It reads no message text, and never looks in Drafts, Deleted Items or Junk. It keeps, for each sender, the address, the name, how many messages, when the last one was, up to 3 subject lines and how often you wrote back, for up to 7 days.</li>
+    <li>When you choose a person, it reads up to 20 of their recent messages once, so your list and the note about them start with some history.</li>
+    <li>When someone new writes, it reads their first message once (the sender, the subject and the first 700 characters) to decide whether they belong, in the same way as for Gmail, and keeps only its decision and a short reason. You can change this in Settings.</li>
+    <li>If you ask the Telegram bot something it cannot answer from your notes, it can search your Outlook for the words in your question, only because you asked. It looks at up to 4 matching messages once (sender, subject, date and the first 700 characters, with card numbers, ID numbers and codes removed), uses them for that one answer and does not keep them.</li>
+    <li>Attachments are named, not opened.</li>
+  </ul>
+
+  <h3>Your control</h3>
+  <ul>
+    <li>Disconnect Outlook in Inbox Wisp (Connections, then Outlook). Reading stops and the sign-in token we hold is deleted.</li>
+    <li>To remove the app on Microsoft's side as well, go to <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a> for a personal account, or <a href="https://myapps.microsoft.com">myapps.microsoft.com</a> for a work or school account.</li>
+    <li>Delete everything in Settings removes what it kept from your Outlook mail, the same as for Gmail.</li>
+  </ul>
+
+  <h3>Who else sees it</h3>
+  <p>Anthropic (US) receives the text of a message it reads, as described above. Microsoft, because you are using your Microsoft account. Supabase and Railway (both Singapore) store the records and run the app.</p>
 
   <h2>Inbox Wisp and WhatsApp</h2>
   <p>This part applies if you link your WhatsApp to Inbox Wisp. You scan a code in WhatsApp (Linked devices), the same way you would link WhatsApp Web, and Inbox Wisp stays connected as a linked device so it can see new messages. This is not an official WhatsApp product, so WhatsApp can disconnect a linked device at any time.</p>
@@ -247,58 +277,6 @@
   <h3>Who else sees it</h3>
   <p>Telegram delivers your alerts. Stripe handles payment. Supabase and Railway (both Singapore) store the records and run the app. The shops see our server visiting the pages you track.</p>
 
-  <h2>Forms</h2>
-  <p>This part applies if you fill in a form on form.agentcasper.work, or if someone names you in a form they fill in.</p>
-
-  <h3>If you fill in a form</h3>
-  <ul>
-    <li>We keep the answers you type and the time you sent them. Nothing is saved until you press Submit.</li>
-    <li>The person or team that made the form can read your answers, download them as a spreadsheet and delete them. They decide what your answers are for, and the form should tell you. If you are not sure, ask them, or write to us.</li>
-    <li>We do not keep your name or email with your answers unless the form asks for them. You do not need an account to fill in a form.</li>
-    <li>If a form is set to one answer per person, your browser remembers that you have answered (in its own storage, not a cookie). Clearing your browser data removes it.</li>
-    <li>Your answers are not sent to an AI model, used for ads or shared with anyone other than the form's maker.</li>
-  </ul>
-
-  <h3>If someone names you in a form</h3>
-  <p>Some forms ask about other people, for example a form where you vouch for someone you know. If someone has given us your name and contact details this way, only the form's maker can read them, and they use them to get in touch with you about what the form is for. You can ask us to show you what was written about you, or to delete it: write to <a href="mailto:delegate@agentcasper.work">delegate@agentcasper.work</a>.</p>
-
-  <h3>If you make forms</h3>
-  <p>You sign in with your email and a one-time link, using the same Agent Casper account as our other products. We keep your forms and the answers they collect until you delete them. Deleting a form deletes every answer to it.</p>
-
-  <h3>Who else sees it</h3>
-  <p>GitHub (GitHub Pages) serves the form page, and Supabase in Singapore stores the forms and answers. Both keep short technical logs, such as your IP address, to run and protect the service. To show the page, your browser also fetches fonts from Google Fonts and a code library from esm.sh.</p>
-
-  <h2 id="front-left">Front Left</h2>
-  <p>This part applies if you run events on Front Left (app.frontleft.vip), promote an event through its Telegram bot, or are on an event's guest list: added by a promoter, by RSVP or with a ticket from frontleft.vip.</p>
-
-  <h3>If you RSVP or buy a ticket</h3>
-  <ul>
-    <li>We keep your name, your email, the tickets you got, what you paid, and the promoter link or promo code you used. Each ticket has its own QR code and link. Anyone with the link can show the ticket, so keep it to yourself.</li>
-    <li>The organiser sees your name, email and order, and your name goes on their door list. Door staff see your name, how many are in your party and whether you have arrived, never your email.</li>
-    <li>There is a box, unticked to start, to let the organiser tell you about their future events. We record whether you ticked it, its exact wording and when. If you leave it unticked, the organiser may only use your details for this event.</li>
-    <li>Paid tickets are paid through Stripe. The money goes to the organiser's own Stripe account, and Front Left keeps a booking fee. We never see or keep your card details.</li>
-    <li>If you put a ticket up for resale and it sells, your old ticket stops working and we refund you through Stripe. The new buyer's details are kept the same way as yours.</li>
-    <li>When you RSVP or your payment goes through, we email your tickets from tickets@frontleft.vip, and if a ticket you put up for resale sells, we email you to say so. Front Left sends no newsletters or marketing emails.</li>
-    <li>To have your details deleted, write to <a href="mailto:delegate@agentcasper.work">delegate@agentcasper.work</a>. We delete your name and email and keep only anonymous counts and the payment records the law requires.</li>
-  </ul>
-
-  <h3>If a promoter puts you on a list</h3>
-  <p>A promoter can send the organiser's bot your name, typed or in a screenshot. The organiser sees your name, party size and which promoter added you, and door staff see your name. We keep only what the promoter sends, usually just a name, and names added this way are never used for marketing.</p>
-
-  <h3>If you promote an event</h3>
-  <p>You use Front Left in Telegram, with no account. We keep your Telegram chat, name and username, the events you joined, and the names you sent. A screenshot or photo you send is read by Anthropic's Claude to pull out the names, then deleted. The organiser of each event sees what you added and who arrived.</p>
-
-  <h3>If you run events</h3>
-  <ul>
-    <li>You sign in with your email, using the same Agent Casper account as our other products. Your subscription is paid through Stripe; we keep whether it is live.</li>
-    <li>We keep your events, their guest lists, promoters, tickets and sales. To sell tickets you connect your own Stripe account. Stripe checks your identity and pays you out; we keep only your Stripe account's id and what Stripe tells us it can do.</li>
-    <li>A picture you upload for an event is checked and stored with its camera and location details removed. An event you make public appears, with its picture, on Front Left's public events page.</li>
-    <li>When you or your door staff scan tickets, the phone's camera reads the QR code on the phone itself. No camera images are sent to us.</li>
-  </ul>
-
-  <h3>Who else sees it</h3>
-  <p>The event's organiser, as described above. Telegram runs the bot chats. Anthropic (US) receives a screenshot only to read the names in it. Stripe handles payments and payouts. Resend (a US company, sending from its Tokyo servers) sends the ticket emails and sees your email address and what the email says. Supabase and Railway (both Singapore) store the records and run the app. Front Left's pages load fonts from Google Fonts.</p>
-
   <h2>Analytics and cookies</h2>
   <p>We would like to know which pages get read, so we can make the site better. For that we use Google Analytics, but only if you click Accept on the cookie notice. Until then, Google Analytics does not load and sets no cookies.</p>
   <p>If you accept, Google Analytics sets cookies in your browser and records things like the pages you visit, your device and browser, and your approximate location. Google processes this information for us. We use it to see overall patterns, not to identify you.</p>
@@ -308,7 +286,7 @@
   <p>This site loads its fonts from Google Fonts, so your browser contacts Google to fetch them whenever you open a page. This happens whether or not you accept analytics.</p>
 
   <h2>How long we keep things</h2>
-  <p>We keep a booking or an enquiry for as long as it takes to reply and follow up. If you ask us to delete it, we will. Inbox Wisp records are kept for 90 days by default, as described above. A WhatsApp message waiting to be read is kept for up to 30 minutes. Restock Wisp keeps a tracked page until you remove it or delete your account. Form answers are kept until the form's maker deletes them or the form. Front Left guest lists, orders and tickets are kept until the organiser asks us to delete them or closes their account. If you are on a list, ask us and we will delete your details.</p>
+  <p>We keep a booking or an enquiry for as long as it takes to reply and follow up. If you ask us to delete it, we will. Inbox Wisp records are kept for 90 days by default, as described above. A WhatsApp message waiting to be read is kept for up to 30 minutes. Restock Wisp keeps a tracked page until you remove it or delete your account.</p>
 
   <h2>Your choices</h2>
   <p>You can ask us to show you what we hold about you, correct it, delete it, or stop using it. Write to <a href="mailto:delegate@agentcasper.work">delegate@agentcasper.work</a> from the email address you used, and we will get back to you as soon as we can.</p>
