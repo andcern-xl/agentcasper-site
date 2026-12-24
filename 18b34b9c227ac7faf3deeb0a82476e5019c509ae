@@ -1,0 +1,1 @@
+security: PASS 449e79f..18b34b9 static site: no HTML or script injection sinks, secrets, endpoints or new third parties; GA only after Accept, ads denied. No package.json, so dependency audit does not apply
