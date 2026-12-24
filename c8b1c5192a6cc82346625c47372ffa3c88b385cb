@@ -1,1 +1,3 @@
 security: PASS website privacy.html only (guest profile, secret address email, Google Maps link, address check for agent-engine b93ba0e); no secrets, no new scripts or third-party loads; matches code; no npm audit (static site); 2 Low text notes, none accepted needed
+
+qa-checker: PASS privacy.html guest profile, secret address, map link, address check text matches agent-engine b93ba0e; Medium: map link also auto-built from address, not only organiser's
