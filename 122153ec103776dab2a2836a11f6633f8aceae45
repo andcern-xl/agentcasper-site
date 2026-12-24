@@ -1,1 +1,3 @@
 security: PASS text-only change to the Splitsie price line on marketplace and apps pages; no script, link, data or third-party change; static site, no dependencies
+
+qa-checker: PASS Splitsie card price line, 2 lines on marketplace and apps; medium: say once vs a month for the $5
