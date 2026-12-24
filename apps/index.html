@@ -206,7 +206,7 @@
   .burger i, .burger i::before, .burger i::after { display: block; width: 20px; height: 2px; background: var(--obsidian); border-radius: 2px; position: relative; content: ""; transition: transform .2s, background .2s, top .2s; }
   .burger i::before { position: absolute; top: -6px; left: 0; }
   .burger i::after { position: absolute; top: 6px; left: 0; }
-  @media (max-width: 1000px) {
+  @media (max-width: 1080px) {
     .nav { grid-template-columns: 1fr auto; }
     .nav .right .btn { display: none; }
     .burger { display: inline-flex; }
@@ -250,6 +250,7 @@
       Agent Casper
     </a>
     <nav class="links" id="site-nav">
+      <a href="/marketplace/">Marketplace</a>
       <a href="/#services">Wisps</a>
       <a href="#top">Custom apps</a>
       <a class="about" href="/#products">Why Casper</a>
@@ -335,7 +336,7 @@
         <p>Share costs with a group without anyone making an account. Join with a six-letter code and pick your name.</p>
         <ul class="feat"><li>Log who paid and who shares each expense, with proof photos</li><li>Snap a receipt and the details fill in for you</li><li>Split by item, with tax and service shared out fairly</li><li>Foreign-currency expenses at live exchange rates</li><li>Settle up in the fewest payments</li><li>Joint accounts, savings and a monthly recap for couples and households</li></ul>
         <p class="status">Live.</p>
-        <p style="margin-top:14px"><a class="btn primary" href="https://split.frontleft.group" target="_blank" rel="noopener">Open Splitsie</a></p>
+        <p style="margin-top:14px"><a class="btn primary" href="https://split.frontleft.vip" target="_blank" rel="noopener">Open Splitsie</a></p>
       </div>
     </div>
   </div>
@@ -367,7 +368,7 @@
   b.addEventListener('click', function () { set(!h.classList.contains('open')); });
   n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-  window.addEventListener('resize', function () { if (window.innerWidth > 1000) set(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1080) set(false); });
 })();
 </script>
 </body>

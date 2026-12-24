@@ -1,5 +1,5 @@
 // Cookie consent for agentcasper.work. Google Analytics does not load, and sets no cookies, until a visitor accepts.
-// Same rules as Front Left's notice (agent-engine src/frontleft-ga.ts, AGE-54, 17 Dec 2026):
+// Rules (AGE-54, 17 Dec 2026):
 // - The choice is kept in this browser (localStorage "ac_consent") with the date and the notice version. It is asked again after
 //   12 months, or when the notice text changes (bump VERSION). Choices saved before version 2 are asked again.
 // - A browser that sends Global Privacy Control counts as No thanks, and the notice is not shown. Cookie settings can still accept.
