@@ -1,1 +1,3 @@
 security: PASS text-only change to the Splitsie price line (once for the first 10 groups, then monthly); no script, link, data or third-party change
+
+qa-checker: PASS Splitsie card price line says once for first 10 groups then monthly; 2 lines, fast-forward, renders ok 360-1280 (Low: monthly line omits per group)
