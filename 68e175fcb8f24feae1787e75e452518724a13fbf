@@ -1,0 +1,1 @@
+qa-checker: PASS privacy.html map link (organiser's or Google Maps search), address timing after check, exact button labels; matches agent-engine b93ba0e mapLink/guestMap/revealedAt/editor.ts:97; no em dashes, no private data
