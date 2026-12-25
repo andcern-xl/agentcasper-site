@@ -44,7 +44,7 @@ Shoppers press **Add to bag** (any shirts, colours and sizes), then **Check out*
 - The bag is kept in the shopper's browser (`localStorage`, key `ac-bag-v1`): product, colour, size, quantity. Never a price.
 - Check out posts the bag to agent-engine `POST /shop/checkout` (`src/shop.ts`, at `https://inbox.agentcasper.work/shop/checkout`). It reads this
   `products.json` from the live site, prices every line itself, refuses hidden, sold-out or not-on-sale sizes, and opens one Stripe Checkout Session with
-  the same fields the payment links had (SG shipping, phone, the Delivery dropdown, promo codes). Stripe returns shoppers to `/shop/?paid=1` (bag cleared,
+  the same fields the payment links had (worldwide shipping, phone, the postage choices, promo codes). Stripe returns shoppers to `/shop/?paid=1` (bag cleared,
   thank-you note) or `/shop/?bag=1` (bag reopened).
 - A size is sellable only while it still has a payment link in `buy`, so keep running `create_stripe_links.py` for new sizes. The links are also the
   fallback: if the checkout server is off (no `SHOP_STRIPE_KEY`) a bag with one size goes straight to that size's link.
