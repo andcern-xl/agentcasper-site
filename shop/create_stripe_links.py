@@ -32,7 +32,8 @@ cat = json.load(open(FILE))
 cur = (cat.get("currency") or "USD").lower()
 sizes_default = cat.get("sizes") or ["S", "M", "L", "XL", "XXL"]
 ship = cat.get("shipping") or {}          # {"countries": ["SG","US"], "phone": true}
-delivery = cat.get("delivery") or []      # ["Self collection (Singapore)"]: a "Delivery" dropdown on checkout
+postage = cat.get("postage") or []        # [{"name": "Worldwide delivery", "cents": 1500}, ...]: delivery choices, charged once per order
+delivery = [] if postage else cat.get("delivery") or []      # ["Self collection (Singapore)"]: a "Delivery" dropdown on checkout
 
 def post(path, data):
     if dry:
@@ -43,6 +44,21 @@ def post(path, data):
         with urllib.request.urlopen(req) as r: return json.load(r)
     except urllib.error.HTTPError as e:
         sys.exit("Stripe said no: " + e.read().decode()[:400])
+
+rates = []
+def rate_ids():
+    """The Stripe shipping rate for each postage choice, made once and reused."""
+    if postage and not rates:
+        have = {}
+        if not dry:
+            req = urllib.request.Request("https://api.stripe.com/v1/shipping_rates?active=true&limit=100", headers={"Authorization": "Basic " + base64.b64encode((key + ":").encode()).decode()})
+            try:
+                with urllib.request.urlopen(req) as r: have = {(x["display_name"], (x.get("fixed_amount") or {}).get("amount"), (x.get("fixed_amount") or {}).get("currency")): x["id"] for x in json.load(r)["data"]}
+            except urllib.error.HTTPError as e:
+                sys.exit("Stripe said no: " + e.read().decode()[:400])
+        for o in postage:
+            rates.append(have.get((o["name"], o["cents"], cur)) or post("shipping_rates", {"display_name": o["name"], "type": "fixed_amount", "fixed_amount[amount]": o["cents"], "fixed_amount[currency]": cur, "tax_code": "txcd_92010001"})["id"])
+    return rates
 
 def make(p, label, vid, images, desc, buy, sizes):
     """One Stripe product + price + payment link per size that has no link yet. Returns how many were made."""
@@ -64,6 +80,8 @@ def make(p, label, vid, images, desc, buy, sizes):
         if vid: l["metadata[variant]"] = vid
         for i, c in enumerate(ship.get("countries") or []): l["shipping_address_collection[allowed_countries][%d]" % i] = c
         if ship.get("phone"): l["phone_number_collection[enabled]"] = "true"
+        for i, r in enumerate(rate_ids()): l["shipping_options[%d][shipping_rate]" % i] = r
+        if postage and cat.get("postageNote"): l["custom_text[submit][message]"] = cat["postageNote"]
         if delivery:
             l.update({"custom_fields[0][key]": "delivery", "custom_fields[0][label][type]": "custom", "custom_fields[0][label][custom]": "Delivery", "custom_fields[0][type]": "dropdown"})
             for i, o in enumerate(delivery):
