@@ -299,6 +299,11 @@
   <h3>If you RSVP or buy a ticket</h3>
   <ul>
     <li>We keep your name, your email, the tickets you got, what you paid, and the promoter link or promo code you used. Each ticket has its own QR code and link. Anyone with the link can show the ticket, so keep it to yourself.</li>
+    <li>An organiser can ask for your Instagram handle and up to 2 questions of their own when you RSVP or buy. Every one is optional. We keep only your handle, not a link, and each answer is cut at 200 characters.</li>
+    <li>The organiser sees your handle and answers on the event's sales list and in the guest list download (on the website or in Telegram). Co-hosts see them on the same sales list and download. The door list doesn't show them, and ambassadors don't see them.</li>
+    <li>If you used an invite or promo code, the organiser sees it, or the name they gave that code (for example "Invited by Rui").</li>
+    <li>The first time a ticket link is opened, we record the time. The organiser sees "ticket link opened". Anyone you forward a ticket to, or an email app that checks links, can open it too.</li>
+    <li>To change your handle or answers, use "Change your answers to the host" in your ticket email. It is only in that email, not on the ticket page, so forwarding a ticket doesn't pass it on. The link works without signing in, so keep it to yourself.</li>
     <li>The organiser sees your name, email and order, and your name goes on their door list. Door staff see your name, how many are in your party and whether you have arrived, never your email.</li>
     <li>There is a box, unticked to start, to let the organiser tell you about their future events. We record whether you ticked it, its exact wording and when. If you leave it unticked, the organiser may only use your details for this event.</li>
     <li>Paid tickets are paid through Stripe. The money goes to the organiser's own Stripe account, and Front Left keeps a booking fee (and, for a ticket bought through an ambassador's link, the ambassador's share). We never see or keep your card details.</li>
@@ -306,10 +311,12 @@
     <li>If you put a ticket up for resale and it sells, your old ticket stops working and we refund you through Stripe. The new buyer's details are kept the same way as yours.</li>
     <li>When you RSVP or your payment goes through, we email your tickets from tickets@frontleft.vip, and if a ticket you put up for resale sells, we email you to say so.</li>
     <li>If the organiser changes the event's date, time or place, or cancels it, we email everyone holding a ticket.</li>
+    <li>If the organiser keeps the address secret until a set time, we email it to everyone holding a ticket at that time, or once the organiser has checked it if that is later, and it shows on your ticket.</li>
+    <li>Once you can see the address, your ticket, our emails and the event page include a Google Maps link: the organiser's own, or a Google Maps search for the address. Opening it takes you to Google, and Google's own privacy policy applies there.</li>
     <li>There is a second box, also unticked to start, for reminders and messages about this event. If you tick it, we email you a day and 2 hours before the event, and pass on the organiser's messages about it (at most 3 a day). We record whether you ticked it, its exact wording and when.</li>
     <li>Every one of these emails has a link to your email settings, where you can turn reminders and messages off. Your email app's unsubscribe button turns them off too. We keep a record of each email we send you (what kind, when, and whether it went through).</li>
     <li>Front Left sends no newsletters or marketing emails.</li>
-    <li>To have your details deleted, write to <a href="mailto:delegate@agentcasper.work">delegate@agentcasper.work</a>. We delete your name and email and keep only anonymous counts and the payment records the law requires.</li>
+    <li>To have your details deleted, write to <a href="mailto:delegate@agentcasper.work">delegate@agentcasper.work</a>. We delete your name, email, Instagram handle and answers and keep only anonymous counts and the payment records the law requires.</li>
   </ul>
 
   <h3>If a promoter puts you on a list</h3>
@@ -332,13 +339,16 @@
     <li>When you or your door staff scan tickets, the phone's camera reads the QR code on the phone itself. No camera images are sent to us.</li>
     <li>If you link Telegram, we message you there when guests RSVP: each one, a daily summary at 10am, or off. You choose in Settings.</li>
     <li>Messages you send to your guests are kept with the event, with who sent them and when.</li>
+    <li>If an event keeps its address secret until a set time, we email the organiser's account owners once for each address if nobody has checked the address 6 hours before it goes out.</li>
+    <li>When someone presses "I checked the address and map link", we record their email and the time. The organiser and that event's co-hosts can see it.</li>
+    <li>"Send me a test of the address email" sends it to your own sign-in email. We record who pressed it and when.</li>
   </ul>
 
   <h3>If you co-host an event</h3>
   <ul>
     <li>The organiser adds you by typing your email. We email you once to say so. You sign in to Front Left with that email; if you have no account, an empty one is made for you.</li>
     <li>After you first open the event as a co-host, the name of your own Front Left account shows as one of the hosts on the event's page. If Front Left made the account for you, no name is shown.</li>
-    <li>You can edit the event, manage its tickets, guest list and door, see its sales and message its guests. You see the guests' names and emails. You never see payouts, refunds or the organiser's other events.</li>
+    <li>You can edit the event, manage its tickets, guest list and door, see its sales and message its guests. You see the guests' names and emails, and any Instagram handles and answers they gave. You never see payouts, refunds or the organiser's other events.</li>
     <li>What you change is recorded with your email, so the organiser can see who did it.</li>
     <li>The organiser can remove you at any time, and your access ends straight away.</li>
   </ul>
@@ -347,13 +357,11 @@
   <p>The event's organiser and co-hosts, as described above. Telegram runs the bot chats. Anthropic (US) receives a screenshot only to read the names in it. Stripe handles payments and payouts. Resend (a US company, sending from its Tokyo servers) sends Front Left's emails and sees your email address and what the email says. Supabase and Railway (both Singapore) store the records and run the app. Front Left's pages load fonts from Google Fonts.</p>
 
   <h3 id="front-left-analytics">Google Analytics on Front Left</h3>
+  <p>The rules are under <a href="#analytics">Analytics and cookies</a>. On Front Left also:</p>
   <ul>
-    <li>Front Left's public pages (frontleft.vip, its event pages, and festival.frontleft.vip) ask before using Google Analytics. Until you tap Accept, it does not load and sets no cookies.</li>
-    <li>Each address asks once: frontleft.vip and festival.frontleft.vip are separate choices. Your choice is kept in your browser. Cookie settings at the bottom of each page changes it, and No thanks removes Google Analytics' cookies.</li>
-    <li>Pages whose address is a ticket link, a Fam code, a sign-in link, a share link or an email settings link never load Google Analytics, even if you accepted.</li>
-    <li>On the other pages, if you accept, Google receives things like the page you are on, the page before it, scrolls and clicks, your device and browser, and your approximate location. Anything after a "?" or "#" in the address is removed first.</li>
-    <li>Nothing on app.frontleft.vip (the organiser app and the door check-in pages) loads Google Analytics.</li>
-    <li>Google signals and ad personalisation are off.</li>
+    <li>frontleft.vip and festival.frontleft.vip are separate choices. Cookie settings is at the bottom of each page.</li>
+    <li>Pages whose address is a ticket link, a Fam code, a sign-in link, a share link, an email settings link or a link to your answers never load Google Analytics, even if you accepted.</li>
+    <li>Nothing on app.frontleft.vip (the organiser app and the door check-in pages) loads it.</li>
   </ul>
 
   <h2 id="front-left-festivals">Front Left festivals</h2>
@@ -411,7 +419,7 @@
   </ul>
 
   <h2 id="analytics">Analytics and cookies</h2>
-  <p>We use Google Analytics to count visits and see which pages get read, so we can make the pages better. This section is about agentcasper.work. For frontleft.vip and festival.frontleft.vip, see <a href="#front-left-analytics">Google Analytics on Front Left</a>.</p>
+  <p>We use Google Analytics to count visits and see which pages get read, so we can make the pages better. It runs on agentcasper.work, frontleft.vip and its event pages, and festival.frontleft.vip, with the same rules on each. What is different on Front Left is under <a href="#front-left-analytics">Google Analytics on Front Left</a>.</p>
   <ul>
     <li>It asks first. Until you tap Accept, Google Analytics does not load and sets no cookies.</li>
     <li>It asks once. Your choice is kept in your browser with the date. We ask again after 12 months, or if this notice changes.</li>
