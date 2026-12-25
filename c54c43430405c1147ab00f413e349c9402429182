@@ -1,1 +1,3 @@
 security: PASS c54c434 one line of privacy wording; no code
+
+qa-checker: PASS privacy summary names agentcasper.work, frontleft.vip, festival.frontleft.vip as consent-first (not frontleft.group); matches consent.js and frontleft-ga.ts at abc5406
