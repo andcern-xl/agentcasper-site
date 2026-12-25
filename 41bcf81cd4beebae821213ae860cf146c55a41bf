@@ -1,1 +1,3 @@
 security: PASS 41bcf81 since 18b34b9 (passed): merge of live main + privacy wording only; vs live no new scripts, handlers or outside hosts; static site, no dependencies
+
+qa-checker: PASS privacy Analytics text matches consent.js and frontleft-ga.ts abc5406; merge keeps main intact; Medium: summary line 47 still covers frontleft.group
