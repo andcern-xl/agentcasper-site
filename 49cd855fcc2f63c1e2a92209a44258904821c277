@@ -1,1 +1,3 @@
 qa-checker: PASS shirts pickup only, links agree across the three sites (AGE-92)
+
+security: PASS shirts pickup only, less personal data, no new endpoint, 0 high or critical advisories (AGE-92)
