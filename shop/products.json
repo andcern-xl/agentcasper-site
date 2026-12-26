@@ -376,10 +376,11 @@
       }
     }
   ],
-  "deliveryNote": "Pickup in Singapore only, at an Occasional Bonfire event you have a ticket for: Prelude, Fri 1 Jan 2027 (invite only), or Bonfire #1, Sat 30 Jan 2027.",
+  "deliveryNote": "Pickup in Singapore only: self collection, or at an Occasional Bonfire event you have a ticket for. Events: Prelude, Fri 1 Jan 2027 (invite only), or Bonfire #1, Sat 30 Jan 2027.",
   "delivery": [
+    "Self collection in Singapore",
     "Pickup at Prelude, Fri 1 Jan 2027 (invite only)",
     "Pickup at Bonfire #1, Sat 30 Jan 2027"
   ],
-  "postageNote": "Pickup is only at an event you have a ticket for. Show your receipt email at the door."
+  "postageNote": "Self collection: we'll contact you to arrange a time and place. Event pickup: you need a ticket for that event. Show your receipt email when you collect."
 }
