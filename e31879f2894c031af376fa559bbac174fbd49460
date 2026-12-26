@@ -1,1 +1,3 @@
 qa-checker: PASS privacy page grouped by offering, text unchanged, anchors and cookie settings work, 1 Low
+
+security: PASS privacy.html only: same text and scripts, new headings, ids, in-page links and CSS
