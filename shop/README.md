@@ -23,7 +23,7 @@ Everything the shop shows lives in two files. No code changes needed.
 - `sizes` at the top is the default for every product. Give one product its own `"sizes": ["M","L"]` to override.
 - `short`: the name on the shirt picker (falls back to `name`). The shop is one page: pick the shirt, then the size. Old /shop/product/?p= links forward to /shop/?p=.
 - `variants`: colours of one product on the same page, `[{"id": "black", "label": "Black", "images": [...], "buy": {...}, "description": "..."}]`. The page shows a Colour picker above Size; each colour has its own photos, links and description (falls back to the product's). The first is the default, `/shop/?p=<id>&v=<variant id>` opens another. Stripe reference becomes `<id>_<variant>_<size>`, and `create_stripe_links.py` names them "<name> - <label> (Size M)". Used by the Formerly Casper Jersey (black, pink).
-- `postage` (26 Dec 2026): the delivery choices at checkout, charged once per order, e.g. `[{"name": "Worldwide delivery", "cents": 1500}, {"name": "Self collection in Singapore", "cents": 0}]`. The first is picked by default. The bag reads it straight away. The payment links in `buy` (only a fallback here) keep the postage they were made with, and Bond Breaker uses the same links, so a new price means new links there too. `shipping.countries` is where Stripe accepts an address. Change `deliveryNote` and the page descriptions in `index.html` to match.
+- `delivery`: the pickup events the buyer chooses from at checkout. Pickup only since 26 Dec 2026: no address and no postage, so `shipping.countries` is empty. When an event passes, take it out here, in `deliveryNote` and on the payment links in `buy`. `postageNote` is the line above the Pay button. If delivery comes back, `postage` holds priced choices, e.g. `[{"name": "Worldwide delivery", "cents": 1500}]`.
 - `soldOut`: sizes to grey out. `chart` (same shape as size-chart.json) gives one product its own size chart; `noChart: true` hides it. `hidden: true` removes a product from the shop without deleting it.
 - `buy`: filled in for you by `create_stripe_links.py` (below). Without it the Buy button says "Not available yet". You can also paste one Stripe link as text to use the same link for every size.
 - The size also goes to Stripe as the payment's reference, `<id>_<size>` (for example `casper-tee_M`).
@@ -44,7 +44,7 @@ Shoppers press **Add to bag** (any shirts, colours and sizes), then **Check out*
 - The bag is kept in the shopper's browser (`localStorage`, key `ac-bag-v1`): product, colour, size, quantity. Never a price.
 - Check out posts the bag to agent-engine `POST /shop/checkout` (`src/shop.ts`, at `https://inbox.agentcasper.work/shop/checkout`). It reads this
   `products.json` from the live site, prices every line itself, refuses hidden, sold-out or not-on-sale sizes, and opens one Stripe Checkout Session with
-  the same fields the payment links had (worldwide shipping, phone, the postage choices, promo codes). Stripe returns shoppers to `/shop/?paid=1` (bag cleared,
+  the same fields the payment links had (phone, the pickup event, promo codes). Stripe returns shoppers to `/shop/?paid=1` (bag cleared,
   thank-you note) or `/shop/?bag=1` (bag reopened).
 - A size is sellable only while it still has a payment link in `buy`, so keep running `create_stripe_links.py` for new sizes. The links are also the
   fallback: if the checkout server is off (no `SHOP_STRIPE_KEY`) a bag with one size goes straight to that size's link.

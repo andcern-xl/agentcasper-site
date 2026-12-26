@@ -1,7 +1,7 @@
 {
   "currency": "USD",
   "shipping": {
-    "countries": ["AC", "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AO", "AQ", "AR", "AT", "AU", "AW", "AX", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BV", "BW", "BY", "BZ", "CA", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CV", "CW", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GS", "GT", "GU", "GW", "GY", "HK", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IM", "IN", "IO", "IQ", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MK", "ML", "MM", "MN", "MO", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PR", "PS", "PT", "PY", "QA", "RE", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SE", "SG", "SH", "SI", "SJ", "SK", "SL", "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SZ", "TA", "TC", "TD", "TF", "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VN", "VU", "WF", "WS", "XK", "YE", "YT", "ZA", "ZM", "ZW"],
+    "countries": [],
     "phone": true
   },
   "sizes": [
@@ -28,10 +28,10 @@
         "XL"
       ],
       "buy": {
-        "S": "https://buy.stripe.com/aFa28sdWq3uZ6hOgtM3ks1p",
-        "M": "https://buy.stripe.com/cNi14og4y4z3fSo4L43ks1o",
-        "L": "https://buy.stripe.com/7sYaEY4lQ1mRdKgdhA3ks1n",
-        "XL": "https://buy.stripe.com/eVq7sMdWq0iN8pW7Xg3ks1m"
+        "S": "https://buy.stripe.com/6oU4gA5pU2qV8pW1yS3ks1q",
+        "M": "https://buy.stripe.com/7sY9AUbOic1v6hO6Tc3ks1s",
+        "L": "https://buy.stripe.com/8x214o19E2qV35C6Tc3ks1u",
+        "XL": "https://buy.stripe.com/8x23cw9Ga1mR49G6Tc3ks1w"
       },
       "short": "Agent Casper Tee"
     },
@@ -49,14 +49,14 @@
             "/shop/images/fc-jersey-3.jpg"
           ],
           "buy": {
-            "S": "https://buy.stripe.com/cNi5kE5pU1mR8pWgtM3ks1l",
-            "M": "https://buy.stripe.com/8x2dRabOid5zeOkb9s3ks1k",
-            "L": "https://buy.stripe.com/dRmdRa19EfdH35C91k3ks1j",
-            "XL": "https://buy.stripe.com/6oU9AU5pU9Tn49GdhA3ks1i",
-            "2XL": "https://buy.stripe.com/eVqaEY8C60iNeOk6Tc3ks1h",
-            "3XL": "https://buy.stripe.com/cNifZibOiaXr21y7Xg3ks1g",
-            "4XL": "https://buy.stripe.com/5kQ00k5pUd5z7lScdw3ks1f",
-            "XS": "https://buy.stripe.com/bJe4gAf0u9TndKgelE3ks17"
+            "S": "https://buy.stripe.com/aFa00k4lQ8Pj49G0uO3ks1y",
+            "M": "https://buy.stripe.com/cNi00k6tY2qV49G91k3ks1A",
+            "L": "https://buy.stripe.com/fZu7sMdWq8PjcGca5o3ks1C",
+            "XL": "https://buy.stripe.com/6oU8wQ9Ga7LfcGc91k3ks1E",
+            "2XL": "https://buy.stripe.com/7sYcN6cSm0iNbC80uO3ks1G",
+            "3XL": "https://buy.stripe.com/fZu3cwbOi9Tn5dK2CW3ks1I",
+            "4XL": "https://buy.stripe.com/4gM4gAg4y6Hb9u00uO3ks1K",
+            "XS": "https://buy.stripe.com/8x29AUaKe6HbcGcelE3ks20"
           },
           "description": "Boxy black V-neck football jersey with slim off-white side panels and a thin off-white line, front and back. Solid black collar, a small ghost on each sleeve, black cuffs with one off-white stripe. Best for raves and festivals.\n\nPrint:\n- Front: FORMERLY CASPER, small, across the chest\n- Back: the Formerly Casper logo, number 26 (for 2026), AGENTCASPER.WORK / EST 2026, with the Agent Casper ghost peeking over the number",
           "sizes": [
@@ -167,14 +167,14 @@
           ],
           "description": "Boxy pink V-neck football jersey. Solid pale blue collar, pale blue cuffs with two white stripes. Best for raves and festivals.\n\nPrint:\n- Front: a misty mushroom forest in grainy pastels, with flowers, butterflies and small frogs\n- Back: the Formerly Casper logo, number 26 (for 2026), AGENTCASPER.WORK / EST 2026, with the Agent Casper ghost in a flower crown behind the number",
           "buy": {
-            "S": "https://buy.stripe.com/aFa9AU6tYghL7lSelE3ks1e",
-            "M": "https://buy.stripe.com/4gMeVe19E7Lf21ydhA3ks1d",
-            "L": "https://buy.stripe.com/6oU7sM7y27LfeOkdhA3ks1c",
-            "XL": "https://buy.stripe.com/dRmeVe2dI2qV9u05P83ks1b",
-            "2XL": "https://buy.stripe.com/28EeVeg4y6Hb6hO91k3ks1a",
-            "3XL": "https://buy.stripe.com/00w9AU05A5D7gWs1yS3ks19",
-            "4XL": "https://buy.stripe.com/aFa7sMg4y8Pj9u0cdw3ks18",
-            "XS": "https://buy.stripe.com/5kQ7sMg4yc1vbC83H03ks16"
+            "S": "https://buy.stripe.com/8x2bJ27y20iNeOka5o3ks1M",
+            "M": "https://buy.stripe.com/9B6cN6f0u3uZdKg5P83ks1O",
+            "L": "https://buy.stripe.com/4gM3cw4lQ6HbbC8a5o3ks1Q",
+            "XL": "https://buy.stripe.com/4gM6oI4lQ2qV35CelE3ks1S",
+            "2XL": "https://buy.stripe.com/7sYbJ29Ga9TncGc3H03ks1U",
+            "3XL": "https://buy.stripe.com/cNi9AUbOi7LfgWs0uO3ks1W",
+            "4XL": "https://buy.stripe.com/cNieVe3hM6HbdKgelE3ks1Y",
+            "XS": "https://buy.stripe.com/cNidRa5pUghL49G91k3ks22"
           },
           "sizes": [
             "XS",
@@ -376,16 +376,10 @@
       }
     }
   ],
-  "deliveryNote": "Ships worldwide for $15 USD an order, or free self collection in Singapore.",
-  "postage": [
-    {
-      "name": "Worldwide delivery",
-      "cents": 1500
-    },
-    {
-      "name": "Self collection in Singapore",
-      "cents": 0
-    }
+  "deliveryNote": "Pickup in Singapore only, at an Occasional Bonfire event you have a ticket for: Prelude, Fri 1 Jan 2027 (invite only), or Bonfire #1, Sat 30 Jan 2027.",
+  "delivery": [
+    "Pickup at Prelude, Fri 1 Jan 2027 (invite only)",
+    "Pickup at Bonfire #1, Sat 30 Jan 2027"
   ],
-  "postageNote": "Self collection is in Singapore only. Buying from another country? Choose worldwide delivery."
+  "postageNote": "Pickup is only at an event you have a ticket for. Show your receipt email at the door."
 }
