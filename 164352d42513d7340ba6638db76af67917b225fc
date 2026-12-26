@@ -1,1 +1,3 @@
 qa-checker: PASS host profile picture and description line, true against agent-engine 5a1a312
+
+security: PASS privacy.html only: one line of text, no scripts, links or markup changed
