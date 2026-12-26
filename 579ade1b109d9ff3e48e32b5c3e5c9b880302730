@@ -1,0 +1,1 @@
+qa-checker: PASS consent notice v2 checked in all states in local Chrome, merge lost nothing, 0 High, 1 Medium (address cleaning claim vs GA history events), 2 Low; no package.json so audit does not apply

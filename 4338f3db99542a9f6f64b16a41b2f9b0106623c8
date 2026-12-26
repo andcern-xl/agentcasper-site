@@ -1,0 +1,3 @@
+qa-checker: PASS shop worldwide, privacy and README findings fixed
+
+security: PASS static files only, no secrets, privacy page covers the new data use

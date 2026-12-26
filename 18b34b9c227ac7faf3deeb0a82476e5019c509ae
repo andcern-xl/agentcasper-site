@@ -1,0 +1,3 @@
+security: PASS 449e79f..18b34b9 static site: no HTML or script injection sinks, secrets, endpoints or new third parties; GA only after Accept, ads denied. No package.json, so dependency audit does not apply
+
+qa-checker: PASS privacy wording fixes (3 lines) match the code, all other files identical to 579ade1 which passed, 0 High, 0 Medium, 1 Low; no package.json so audit does not apply
