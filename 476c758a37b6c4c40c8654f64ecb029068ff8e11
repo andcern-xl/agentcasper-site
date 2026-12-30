@@ -1,0 +1,1 @@
+security: PASS privacy line reworded, checked against engine: saveDesign stores background, colour, About, rules whether on or off; DesignCache reads only enabled designs and applies them by event id to all guest emails (ticket, reveal, reminders, message, changed, cancelled) with profile picture and event picture. Closes the Low on 51e5f59. Static text only, no code.
