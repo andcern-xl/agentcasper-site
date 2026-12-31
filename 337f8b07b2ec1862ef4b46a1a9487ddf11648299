@@ -1,1 +1,3 @@
 security: PASS privacy.html one line (Front Left name+email in localStorage fl_me for autofill, Not you? Clear) + last-updated date; matches agent-engine db93f47 FILL_JS; no secrets or private data in diff; no dependency audit (static site, no package.json); closes Medium from db93f47 security QA
+
+qa-checker: PASS privacy.html Front Left autofill line matches FILL_JS at ship-2026-12-31-2334 (forms, local only, Not you? Clear); copy rules met
