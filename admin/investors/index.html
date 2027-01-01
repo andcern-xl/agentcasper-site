@@ -189,7 +189,7 @@
   var PCT = { sold: 1, drinkCost: 1, venueBarShare: 1, teeShare: 1 }, MAX = { buffer: 100000, teeShare: 1, teeProfit: 1000, ticketPrice: 1000, spots: 10000, venue: 100000, other: 100000, djs: 50, drinkPrice: 1000, drinkCost: 1, venueBarShare: 1, bonfires: 31, sold: 1, drinks: 100, beer: 1000, djPay: 100000 };
   var draft = null, bad = {}, akase = MAIN;
   function pickOut(plan) {
-    var o = {}; COMMON.forEach(function (f) { o[f[0]] = f[1] == null ? plan[f[0]] : plan[f[0]].slice(); });
+    var o = {}; COMMON.forEach(function (f) { o[f[0]] = f[1] == null ? plan[f[0]] || 0 : plan[f[0]].slice(); });
     o.cases = plan.cases.map(function (c) { var k = {}; PER.forEach(function (f) { k[f[0]] = c[f[0]].slice(); }); return k; });
     return o;
   }
@@ -215,7 +215,7 @@
       if (e.sold) bits.push("S$" + (e.sales / e.sold).toFixed(2) + " a ticket", money(e.sales, true) + " in sales");
       if (e.over) bits.push(e.came ? e.came + " checked in" : "No check-ins"); else bits.push("Not over yet");
       var kids = [el("div", null, [el("b", null, e.name), el("div", { "class": "facts" }, [day(e.date)].concat(bits).map(function (b) { return el("span", null, b); }))])];
-      if (e.over && e.sold && e.capacity) {
+      if (e.over && e.sold && e.capacity && e.capacity <= MAX.spots && e.sales / e.sold <= MAX.ticketPrice) {
         var b = el("button", { "class": "btn tonal", type: "button", "aria-label": "Use " + e.name + " in the " + labels[akase] + " case" }, "Use in " + labels[akase]);
         b.onclick = function () {
           var share = Math.min(1, +(e.sold / e.capacity).toFixed(4));
@@ -252,14 +252,17 @@
     if (wrong.length) { $("anote").textContent = "Check " + bad[wrong[0]].label + "."; $("anote").className = "note err"; } else if (!same) { $("anote").textContent = "Not saved yet."; $("anote").className = "note"; } else if ($("anote").textContent !== "Saved.") $("anote").textContent = "";
   }
   function save(value) {
+    // The fields are locked until the reply, and a reply that comes after Lock is ignored.
+    var mine = data; value = JSON.parse(JSON.stringify(value)); $("p-assume").inert = true;
     $("asave").disabled = $("areset").disabled = true; $("anote").textContent = "Saving..."; $("anote").className = "note";
     call(SAVE, { p_secret: pass, p_adjusted: value }).then(function (r) {
+      if (data !== mine) return;
       if (!r || !r.ok) {
         if (r && (r.error === "denied" || r.error === "locked")) return show(r);
         throw new Error("save");
       }
       data.adjusted = value; data.adjusted_at = r.adjusted_at; draft = null; refresh(); $("anote").textContent = "Saved."; $("anote").className = "note";
-    }).catch(function () { compare(); $("anote").textContent = "Could not save. Try again."; $("anote").className = "note err"; }).then(function () { $("areset").disabled = false; });
+    }).catch(function () { if (data !== mine) return; compare(); $("anote").textContent = "Could not save. Try again."; $("anote").className = "note err"; }).then(function () { $("areset").disabled = false; $("p-assume").inert = false; });
   }
   $("aform").addEventListener("submit", function (e) { e.preventDefault(); if (!Object.keys(bad).length) save(draft); });
   $("areset").addEventListener("click", function () { if (data.adjusted) save(null); else { draft = null; assume(); } });
@@ -309,6 +312,7 @@
     fill(node, labels.map(function (l, n) { var b = el("button", { type: "button", "aria-pressed": n === on }, l); b.onclick = function () { pick(n); node.children[n].focus(); }; return b; }));
   }
   function ticks(lo, hi) {
+    if (hi - lo < 1) hi = lo + 1;
     var raw = (hi - lo) / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), s = [1, 2, 2.5, 5, 10].map(function (k) { return k * p; }).find(function (x) { return x >= raw; }), out = [];
     for (var v = Math.floor(lo / s) * s; v < hi + s; v += s) out.push(C.r2(v));
     return out;
@@ -473,7 +477,7 @@
   }
   function lock(msg, keep) {
     if (!keep) { pass = ""; try { sessionStorage.removeItem("ac_admin"); } catch (e) {} }
-    data = null; draft = null; ["events", "compare", "common", "grid", "metrics", "people", "paychart", "profitchart", "paytable", "costs", "notes", "results"].forEach(function (i) { $(i).textContent = ""; });
+    data = null; draft = null; ["events", "compare", "common", "grid", "metrics", "people", "buffer", "paychart", "profitchart", "paytable", "costs", "notes", "results"].forEach(function (i) { $(i).textContent = ""; });
     $("view").hidden = true; $("out").hidden = true; $("gate").hidden = false; $("pass").value = ""; $("gnote").textContent = msg || ""; $("gnote").className = "note" + (msg ? " err" : "");
   }
   function open_(p) {
