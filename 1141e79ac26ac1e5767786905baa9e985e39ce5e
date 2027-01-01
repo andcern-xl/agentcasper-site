@@ -1,1 +1,3 @@
 qa-checker: PASS investors Assumptions tab; 0 High, 0 Medium, 2 Low (name stays in hidden page after Lock, zero-chart labels)
+
+security: PASS AGE-148 assumptions page, run on this exact commit; no private data in the public diff, text via textContent only, no new endpoints beyond admin_investors_save
