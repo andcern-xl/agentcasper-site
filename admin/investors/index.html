@@ -100,7 +100,8 @@
     <div role="tabpanel" id="p-overview" aria-labelledby="t-overview">
       <section class="sec card"><dl class="metrics" id="metrics"></dl></section>
       <section class="sec"><div class="head"><h2>Investors</h2></div><div class="card" style="padding:0"><ul class="rows" id="people"></ul></div></section>
-      <section class="sec"><div class="head"><h2>Paid to One Investor</h2><div class="group" id="opts" role="group" aria-label="Amount invested"></div></div>
+      <section class="sec"><div class="head"><h2>Start-up Buffer</h2></div><div class="card" id="buffer"></div></section>
+      <section class="sec"><div class="head"><h2>Paid to One Investor</h2><div class="group full" id="opts" role="group" aria-label="Whose terms"></div></div>
         <div class="card"><div class="legend" data-legend></div><div class="plot" id="paychart" tabindex="0" role="group" aria-label="Total paid by month. Left and right arrows move between months."></div>
           <details><summary>Show as a table</summary><div class="scroll"><table id="paytable"></table></div></details></div></section>
     </div>
@@ -156,7 +157,12 @@
     var d = new Date(iso + "T00:00:00Z"); d.setUTCMonth(d.getUTCMonth() + (add || 0));
     return d.toLocaleDateString("en-GB", { timeZone: "UTC", month: "short", year: "numeric" });
   }
-  function terms(i) { return { amount: i.amount, until: i.share_until, after: i.share_after, afterMonths: i.after_months }; }
+  function terms(i) { return { amount: i.amount, until: i.share_until, after: i.share_after, afterMonths: i.after_months, buffer: i.buffer }; }
+  // Each investor's own terms, then what a new investor gets.
+  function choices() {
+    return data.investors.map(function (i) { return Object.assign({ label: i.name }, terms(i)); })
+      .concat(data.plan.options.map(function (o) { return Object.assign({}, o, { label: "New " + o.label, buffer: data.now.buffer }); }));
+  }
   function sum(a, f) { return C.r2(a.reduce(function (t, x) { return t + f(x); }, 0)); }
 
   function nextMonth(iso, n) { var d = new Date(iso + "T00:00:00Z"); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 10); }
@@ -177,9 +183,10 @@
   // The numbers that can be changed on this page. Investor terms and labels always come from the sheet.
   var COMMON = [["ticketPrice", 0, "Ticket, months 1 to 3 (S$)"], ["ticketPrice", 1, "Ticket, months 4 to 6 (S$)"], ["ticketPrice", 2, "Ticket, months 7 to 9 (S$)"], ["ticketPrice", 3, "Ticket, months 10 to 12 (S$)"],
     ["spots", null, "Spots"], ["venue", null, "Venue (S$)"], ["other", null, "Other costs (S$)"], ["djs", null, "Paid guest DJs"],
-    ["drinkPrice", null, "Paid drink price (S$)"], ["drinkCost", null, "Paid drinks cost (%)"], ["venueBarShare", null, "Venue bar cut (%)"]];
+    ["drinkPrice", null, "Paid drink price (S$)"], ["drinkCost", null, "Paid drinks cost (%)"], ["venueBarShare", null, "Venue bar cut (%)"],
+    ["buffer", null, "Buffer, new investors (S$)"], ["teeShare", null, "Guests buying a tee (%)"], ["teeProfit", null, "Profit per tee (S$)"]];
   var PER = [["bonfires", "Bonfires a month"], ["sold", "Spots sold (%)"], ["drinks", "Paid drinks a person"], ["beer", "Free beer a person (S$)"], ["djPay", "Pay per guest DJ (S$)"]];
-  var PCT = { sold: 1, drinkCost: 1, venueBarShare: 1 }, MAX = { ticketPrice: 1000, spots: 10000, venue: 100000, other: 100000, djs: 50, drinkPrice: 1000, drinkCost: 1, venueBarShare: 1, bonfires: 31, sold: 1, drinks: 100, beer: 1000, djPay: 100000 };
+  var PCT = { sold: 1, drinkCost: 1, venueBarShare: 1, teeShare: 1 }, MAX = { buffer: 100000, teeShare: 1, teeProfit: 1000, ticketPrice: 1000, spots: 10000, venue: 100000, other: 100000, djs: 50, drinkPrice: 1000, drinkCost: 1, venueBarShare: 1, bonfires: 31, sold: 1, drinks: 100, beer: 1000, djPay: 100000 };
   var draft = null, bad = {}, akase = MAIN;
   function pickOut(plan) {
     var o = {}; COMMON.forEach(function (f) { o[f[0]] = f[1] == null ? plan[f[0]] : plan[f[0]].slice(); });
@@ -234,10 +241,10 @@
     compare();
   }
   function compare() {
-    var yours = project(merge(data.plan, draft)), o = data.plan.options[0], rows = [];
+    var yours = project(merge(data.plan, draft)), o = choices()[0], rows = [];
     var be = function (c) { var b = C.breakEven(C.payback(C.months(c.ps, N), o), o.amount); return b ? "Month " + b : "Over " + N + " months"; };
     var year = function (c) { return money(3 * sum(c.ps, function (p) { return p.profit; })); };
-    data.sheet.forEach(function (c, k) { rows.push([c.label + ", " + o.label + " paid back", be(c), be(yours[k])]); });
+    data.sheet.forEach(function (c, k) { rows.push([c.label + ", " + money(o.amount) + " paid back", be(c), be(yours[k])]); });
     data.sheet.forEach(function (c, k) { rows.push([c.label + ", year 1 profit", year(c), year(yours[k])]); });
     table($("compare"), ["", "Sheet", "Yours"], rows);
     var wrong = Object.keys(bad), same = JSON.stringify(draft) === JSON.stringify(pickOut(data.now));
@@ -275,7 +282,7 @@
     fill($("people"), data.investors.length ? data.investors.map(function (i) {
       var p = paid(i), w = Math.min(100, p / i.amount * 100), due = C.r2(sum(data.owed[i.id], function (o) { return o.amount; }) - p);
       var t = el("i"); t.style.width = w + "%";
-      var facts = [!i.money_in ? "Money not in yet" : i.received_on ? "Money in " + day(i.received_on) : "Money in, date not set",
+      var facts = [i.buffer > 0 ? "First " + money(i.buffer) + " of profit stays in" : "No buffer", !i.money_in ? "Money not in yet" : i.received_on ? "Money in " + day(i.received_on) : "Money in, date not set",
         pct(i.share_until) + " of profit until paid back, then " + pct(i.share_after) + " for " + i.after_months + " months",
         "Shares from " + monthName(i.first_month)];
       if (due > 0) facts.push(money(due, true) + " owed now");
@@ -284,6 +291,18 @@
         el("div", { "class": "track", role: "progressbar", "aria-label": "Paid back to " + i.name, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(w) }, t),
         el("div", { "class": "facts" }, facts.map(function (f) { return el("span", null, f); }))]);
     }) : el("li", { "class": "empty" }, "No investors yet."));
+    buffer(inn);
+  }
+  // What stays in the business after investors are paid, losses taken off.
+  function keptBy(profits, shares) { var t = 0; return profits.map(function (p, m) { return t = C.r2(t + p - sum(shares, function (s) { return s[m].paid; })); }); }
+  function buffer(inn) {
+    var goal = data.now.buffer || 0, box = $("buffer");
+    var real = C.r2(sum(data.results, C.resultProfit) - sum(data.investors, function (i) { return sum(data.owed[i.id], function (o) { return o.amount; }); }));
+    var ms = C.months(data.cases[MAIN].ps, N), full = keptBy(ms, inn.map(function (i) { return C.payback(ms, terms(i)); })).findIndex(function (k) { return k >= goal; });
+    var t = el("i"); t.style.width = (goal ? Math.max(0, Math.min(100, real / goal * 100)) : 100) + "%";
+    fill(box, [el("div", { "class": "line" }, [el("b", null, "Profit kept in the business"), el("span", null, money(real, true) + " of " + money(goal))]),
+      el("div", { "class": "track" }, t),
+      el("div", { "class": "facts" }, [el("span", null, "After investor shares"), el("span", null, full < 0 ? "Not full within " + N + " months, expected case" : "Full by " + monthName(data.plan.startMonth, full) + ", expected case")])]);
   }
 
   function group(node, labels, on, pick) {
@@ -312,7 +331,7 @@
   }
 
   function payChart() {
-    var node = $("paychart"), o = data.plan.options[opt], start = data.plan.startMonth;
+    var node = $("paychart"), o = choices()[opt], start = data.plan.startMonth;
     var rows = data.cases.map(function (c) { return C.payback(C.months(c.ps, N), o); });
     var max = Math.max.apply(null, rows.map(function (r) { return r[N - 1].total; }).concat(o.amount));
     var L = 64, R = 76, f = frame(node, 300, ticks(0, max), L, R), x = function (m) { return L + (f.W - L - R) * m / N; }, s = f.s;
@@ -379,11 +398,12 @@
       row("Ticket sales", function (p) { return money(p.tickets); }), row("Bar sales", function (p) { return money(p.bar); }),
       row("Drinks", function (p) { return money(-p.drinks); }), row("Venue and other", function (p) { return money(-p.venue); }), row("Guest DJs", function (p) { return money(-p.djs); }),
       row("Profit to share", function (p) { return money(p.profit); }),
+      row("Merch, not shared", function (p) { return money(p.merch); }),
       row("Tickets sold per Bonfire", function (p) { return Math.round(p.sold); }),
       row("Tickets to cover costs", function (p) { return p.toCover == null ? "n/a" : p.toCover; })], "Profit to share");
   }
   function payback() {
-    group($("opts"), data.plan.options.map(function (o) { return o.label; }), opt, function (n) { opt = n; payback(); });
+    group($("opts"), choices().map(function (o) { return o.label; }), opt, function (n) { opt = n; payback(); });
     payChart();
   }
   function projection() {
@@ -403,7 +423,7 @@
       var rows = [["Bonfires", r.bonfires, e ? e.bonfires : "-"], ["Tickets sold", r.tickets_sold, e ? Math.round(e.sold * e.bonfires) : "-"],
         ["Ticket sales", money(r.ticket_sales, true), x(function (p) { return p.tickets; })], ["Bar sales", money(r.bar_sales, true), x(function (p) { return p.bar; })],
         ["Drinks", money(-r.drinks_cost, true), x(function (p) { return -p.drinks; })], ["Venue and other", money(-r.venue_cost - r.other_cost, true), x(function (p) { return -p.venue; })],
-        ["Guest DJs", money(-r.dj_cost, true), x(function (p) { return -p.djs; })], ["Profit to share", money(profit, true), x(function (p) { return p.profit; })]];
+        ["Guest DJs", money(-r.dj_cost, true), x(function (p) { return -p.djs; })], ["Profit to share", money(profit, true), x(function (p) { return p.profit; })], ["Merch, not shared", money(r.merch_profit, true), x(function (p) { return p.merch; })]];
       table(t, ["", "Actual", "Sheet, " + data.sheet[MAIN].label.toLowerCase()], rows, "Profit to share");
       var pays = data.investors.map(function (i) {
         var o = data.owed[i.id].find(function (q) { return q.month === r.month; }), ps = data.payouts.filter(function (q) { return q.investor_id === i.id && q.month === r.month; });

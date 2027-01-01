@@ -16,16 +16,19 @@
         price: price, bonfires: c.bonfires[i], tickets: tickets, bar: bar, drinks: drinks, venue: venue, djs: djs,
         profit: tickets + bar - drinks - venue - djs,
         sold: plan.spots * c.sold[i],
+        merch: people * (plan.teeShare || 0) * (plan.teeProfit || 0),
         toCover: perHead > 0 ? Math.ceil((plan.venue + plan.other + c.djPay[i] * plan.djs) / perHead - 1e-9) : null
       };
     });
   }
 
   // Monthly profits in, what one investor is paid each month out. A loss pays nothing and is not carried over.
+  // With a buffer in their terms, that much profit stays in the business before anything is shared.
   function payback(profits, t) {
-    var total = 0, after = 0, out = [];
+    var total = 0, after = 0, held = 0, out = [];
     profits.forEach(function (p) {
-      var gain = Math.max(0, p), pay = 0;
+      var gain = Math.max(0, p), pay = 0, keep = Math.min(gain, (t.buffer || 0) - held);
+      held += keep; gain -= keep;
       if (total < t.amount) pay = Math.min(r2(t.amount - total), r2(gain * t.until));
       else if (after < t.afterMonths) { pay = r2(gain * t.after); after++; }
       total = r2(total + pay);
