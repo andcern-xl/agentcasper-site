@@ -66,10 +66,17 @@
   th, td { text-align:right; padding:10px 0 10px 16px; border-top:1px solid var(--hair); white-space:nowrap; font-weight:400; }
   thead th { border-top:0; color:var(--soft); font-size:13px; } th:first-child, td:first-child { text-align:left; padding-left:0; white-space:normal; }
   tr.sum th, tr.sum td { font-weight:700; }
+  .ev { display:flex; align-items:center; justify-content:space-between; gap:16px; } .ev b { font-weight:600; display:block; }
+  .fields { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; } .fields .field { margin:0; } .field.bad { border-bottom:2px solid var(--error); padding-bottom:5px; }
+  .pgrid { display:grid; grid-template-columns:1.5fr repeat(4,1fr); gap:12px; align-items:center; font-size:14px; } .pgrid .h { color:var(--soft); font-size:13px; } .pgrid .field { margin:0; padding:6px 10px; min-height:48px; display:flex; align-items:center; }
+  .save { display:flex; align-items:center; justify-content:flex-end; gap:8px; } .save .note { margin-right:auto; }
+  .btn.tonal { background:#e6e6ec; color:var(--ink); flex:none; }
   .plain { margin:0; padding:0; list-style:none; color:var(--soft); font-size:14px; } .plain li + li { margin-top:4px; }
   .empty { color:var(--soft); margin:0; }
   @media (max-width:700px) { .metrics { grid-template-columns:1fr 1fr; } .metrics dd b { font-size:24px; } .card { padding:16px; } .rows { padding:0 16px; } main { padding:24px 16px 64px; } .bar { padding:0 16px; }
     .group.full { display:flex; width:100%; } .group.full button { flex:1; padding:0 8px; }
+    .fields { grid-template-columns:1fr 1fr; gap:12px; } .pgrid { grid-template-columns:repeat(4,1fr); gap:8px; } .pgrid .l { grid-column:1/-1; margin-top:8px; } .pgrid .h.l { display:none; } .pgrid .field { padding:6px 8px; }
+    .tabs button { font-size:13px; } .ev:has(.btn) { flex-direction:column; align-items:stretch; } .ev .btn { align-self:flex-end; }
     #costs th, #costs td { font-size:13px; } #costs th:not(:first-child), #costs td { padding-left:8px; } }
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -87,6 +94,7 @@
     <div class="tabs" role="tablist" aria-label="Investors">
       <button role="tab" id="t-overview" aria-controls="p-overview">Overview</button>
       <button role="tab" id="t-projection" aria-controls="p-projection">Projection</button>
+      <button role="tab" id="t-assume" aria-controls="p-assume">Assumptions</button>
       <button role="tab" id="t-results" aria-controls="p-results">Results</button>
     </div>
     <div role="tabpanel" id="p-overview" aria-labelledby="t-overview">
@@ -103,14 +111,23 @@
         <div class="card"><div class="scroll"><table id="costs"></table></div></div></section>
       <ul class="plain" id="notes"></ul>
     </div>
+    <div role="tabpanel" id="p-assume" aria-labelledby="t-assume">
+      <section class="sec"><div class="head"><h2>Your Front Left Events</h2></div><div class="card" style="padding:0"><ul class="rows" id="events"></ul></div></section>
+      <section class="sec"><div class="head"><h2>Sheet and Your Numbers</h2></div><div class="card"><div class="scroll"><table id="compare"></table></div></div></section>
+      <form id="aform" novalidate>
+        <section class="sec"><div class="head"><h2>Every Bonfire</h2></div><div class="card"><div class="fields" id="common"></div></div></section>
+        <section class="sec"><div class="head"><h2 id="casehead"></h2><div class="group full" id="acases" role="group" aria-label="Case to edit"></div></div><div class="card"><div id="grid"></div></div></section>
+        <div class="save"><p class="note" id="anote" role="status"></p><button class="btn text" type="button" id="areset">Back to sheet</button><button class="btn" type="submit" id="asave">Save</button></div>
+      </form>
+    </div>
     <div role="tabpanel" id="p-results" aria-labelledby="t-results"><div id="results"></div></div>
   </div>
 </main>
 <script src="/admin/investors/calc.js"></script>
 <script>
 (function () {
-  // Public anon key: it can call admin_investors (which checks the passphrase) and cannot read any table.
-  var URL_ = "https://kximauhhpfybrhomkjii.supabase.co/rest/v1/rpc/admin_investors";
+  // Public anon key: it can call admin_investors and admin_investors_save (both check the passphrase) and cannot read any table.
+  var URL_ = "https://kximauhhpfybrhomkjii.supabase.co/rest/v1/rpc/admin_investors", SAVE = URL_ + "_save";
   var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt4aW1hdWhocGZ5YnJob21ramlpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE3OTQxMjgsImV4cCI6MjEwNzM3MDEyOH0.hh6Ul60PRc5wX4IO9nTAX8AYrH1DoiSDQUKDErIMG4k";
   var C = window.InvestorCalc, $ = function (id) { return document.getElementById(id); };
   var COLORS = ["var(--c0)", "var(--c1)", "var(--c2)"], MAIN = 1, N = 36, BANDS = ["Months 1 to 3", "Months 4 to 6", "Months 7 to 9", "Months 10 to 12"];
@@ -144,7 +161,8 @@
 
   function build(d) {
     var plan = d.plan;
-    d.cases = plan.cases.map(function (c) { return { label: c.label, raw: c, ps: C.periods(plan, c) }; });
+    d.now = d.adjusted ? merge(plan, d.adjusted) : plan;
+    d.cases = project(d.now); d.sheet = project(plan);
     // What each investor is owed for the months that have results.
     d.owed = {};
     d.investors.forEach(function (i) {
@@ -153,6 +171,89 @@
       d.owed[i.id] = mine.map(function (r, n) { return { month: r.month, amount: pays[n].paid }; });
     });
   }
+  // The numbers that can be changed on this page. Investor terms and labels always come from the sheet.
+  var COMMON = [["ticketPrice", 0, "Ticket, months 1 to 3 (S$)"], ["ticketPrice", 1, "Ticket, months 4 to 6 (S$)"], ["ticketPrice", 2, "Ticket, months 7 to 9 (S$)"], ["ticketPrice", 3, "Ticket, months 10 to 12 (S$)"],
+    ["spots", null, "Spots"], ["venue", null, "Venue (S$)"], ["other", null, "Other costs (S$)"], ["djs", null, "Paid guest DJs"],
+    ["drinkPrice", null, "Paid drink price (S$)"], ["drinkCost", null, "Paid drinks cost (%)"], ["venueBarShare", null, "Venue bar cut (%)"]];
+  var PER = [["bonfires", "Bonfires a month"], ["sold", "Spots sold (%)"], ["drinks", "Paid drinks a person"], ["beer", "Free beer a person (S$)"], ["djPay", "Pay per guest DJ (S$)"]];
+  var PCT = { sold: 1, drinkCost: 1, venueBarShare: 1 }, MAX = { ticketPrice: 1000, spots: 10000, venue: 100000, other: 100000, djs: 50, drinkPrice: 1000, drinkCost: 1, venueBarShare: 1, bonfires: 31, sold: 1, drinks: 100, beer: 1000, djPay: 100000 };
+  var draft = null, bad = {}, akase = MAIN;
+  function pickOut(plan) {
+    var o = {}; COMMON.forEach(function (f) { o[f[0]] = f[1] == null ? plan[f[0]] : plan[f[0]].slice(); });
+    o.cases = plan.cases.map(function (c) { var k = {}; PER.forEach(function (f) { k[f[0]] = c[f[0]].slice(); }); return k; });
+    return o;
+  }
+  function merge(plan, a) { return Object.assign({}, plan, a, { cases: plan.cases.map(function (c, i) { return Object.assign({}, c, a.cases[i]); }) }); }
+  function project(plan) { return plan.cases.map(function (c) { return { label: c.label, ps: C.periods(plan, c) }; }); }
+
+  function numberField(id, label, value, key, set, hideLabel) {
+    var i = el("input", { inputmode: "decimal", autocomplete: "off", value: +(value * (PCT[key] ? 100 : 1)).toFixed(4), "aria-label": label });
+    var f = el("label", { "class": "field" + (bad[id] ? " bad" : "") }, hideLabel ? i : [el("span", null, label), i]);
+    if (bad[id]) i.value = bad[id].text;
+    i.oninput = function () {
+      var t = i.value.trim(), v = Number(t) / (PCT[key] ? 100 : 1), ok = t !== "" && isFinite(v) && v >= (key === "spots" ? 1 : 0) && v <= MAX[key];
+      if (ok) { delete bad[id]; set(+v.toFixed(6)); } else bad[id] = { text: i.value, label: label };
+      f.classList.toggle("bad", !ok); i.setAttribute("aria-invalid", !ok); compare();
+    };
+    return f;
+  }
+  function assume() {
+    if (!draft) { draft = pickOut(data.now); bad = {}; }
+    var labels = data.plan.cases.map(function (c) { return c.label; });
+    fill($("events"), data.events.length ? data.events.map(function (e) {
+      var bits = [e.sold + (e.capacity ? " of " + e.capacity + " sold (" + Math.round(e.sold / e.capacity * 100) + "%)" : " sold")];
+      if (e.sold) bits.push("S$" + (e.sales / e.sold).toFixed(2) + " a ticket", money(e.sales, true) + " in sales");
+      if (e.over) bits.push(e.came ? e.came + " checked in" : "No check-ins"); else bits.push("Not over yet");
+      var kids = [el("div", null, [el("b", null, e.name), el("div", { "class": "facts" }, [day(e.date)].concat(bits).map(function (b) { return el("span", null, b); }))])];
+      if (e.over && e.sold && e.capacity) {
+        var b = el("button", { "class": "btn tonal", type: "button", "aria-label": "Use " + e.name + " in the " + labels[akase] + " case" }, "Use in " + labels[akase]);
+        b.onclick = function () {
+          var share = Math.min(1, +(e.sold / e.capacity).toFixed(4));
+          draft.spots = e.capacity; draft.ticketPrice[0] = C.r2(e.sales / e.sold); draft.cases[akase].sold = [share, share, share, share];
+          Object.keys(bad).forEach(function (k) { if (k === "spots" || k === "ticketPrice0" || k.indexOf("c" + akase + "sold") === 0) delete bad[k]; });
+          assume(); $("anote").textContent = labels[akase] + " now uses its spots, share sold and months 1 to 3 price. Not saved yet."; $("anote").className = "note";
+        };
+        kids.push(b);
+      }
+      return el("li", { "class": "ev" }, kids);
+    }) : el("li", { "class": "empty" }, "No events yet."));
+    fill($("common"), COMMON.map(function (f) {
+      return numberField(f[0] + (f[1] == null ? "" : f[1]), f[2], f[1] == null ? draft[f[0]] : draft[f[0]][f[1]], f[0], function (v) { if (f[1] == null) draft[f[0]] = v; else draft[f[0]][f[1]] = v; });
+    }));
+    $("casehead").textContent = labels[akase] + " Case";
+    group($("acases"), labels, akase, function (n) { akase = n; assume(); });
+    var cells = [el("div", { "class": "h l" }, "Months")].concat(["1 to 3", "4 to 6", "7 to 9", "10 to 12"].map(function (h) { return el("div", { "class": "h" }, h); }));
+    PER.forEach(function (f) {
+      cells.push(el("div", { "class": "l" }, f[1]));
+      draft.cases[akase][f[0]].forEach(function (v, i) { cells.push(numberField("c" + akase + f[0] + i, labels[akase] + ", " + f[1] + ", " + BANDS[i].toLowerCase(), v, f[0], function (n) { draft.cases[akase][f[0]][i] = n; }, true)); });
+    });
+    fill($("grid"), el("div", { "class": "pgrid" }, cells));
+    compare();
+  }
+  function compare() {
+    var yours = project(merge(data.plan, draft)), o = data.plan.options[0], rows = [];
+    var be = function (c) { var b = C.breakEven(C.payback(C.months(c.ps, N), o), o.amount); return b ? "Month " + b : "Over " + N + " months"; };
+    var year = function (c) { return money(3 * sum(c.ps, function (p) { return p.profit; })); };
+    data.sheet.forEach(function (c, k) { rows.push([c.label + ", " + o.label + " paid back", be(c), be(yours[k])]); });
+    data.sheet.forEach(function (c, k) { rows.push([c.label + ", year 1 profit", year(c), year(yours[k])]); });
+    table($("compare"), ["", "Sheet", "Yours"], rows);
+    var wrong = Object.keys(bad), same = JSON.stringify(draft) === JSON.stringify(pickOut(data.now));
+    $("asave").disabled = wrong.length > 0 || same; $("areset").hidden = !data.adjusted && same;
+    if (wrong.length) { $("anote").textContent = "Check " + bad[wrong[0]].label + "."; $("anote").className = "note err"; } else if (!same) { $("anote").textContent = "Not saved yet."; $("anote").className = "note"; } else if ($("anote").textContent !== "Saved.") $("anote").textContent = "";
+  }
+  function save(value) {
+    $("asave").disabled = $("areset").disabled = true; $("anote").textContent = "Saving..."; $("anote").className = "note";
+    call(SAVE, { p_secret: pass, p_adjusted: value }).then(function (r) {
+      if (!r || !r.ok) {
+        if (r && (r.error === "denied" || r.error === "locked")) return show(r);
+        throw new Error("save");
+      }
+      data.adjusted = value; data.adjusted_at = r.adjusted_at; draft = null; refresh(); $("anote").textContent = "Saved."; $("anote").className = "note";
+    }).catch(function () { compare(); $("anote").textContent = "Could not save. Try again."; $("anote").className = "note err"; }).then(function () { $("areset").disabled = false; });
+  }
+  $("aform").addEventListener("submit", function (e) { e.preventDefault(); if (!Object.keys(bad).length) save(draft); });
+  $("areset").addEventListener("click", function () { if (data.adjusted) save(null); else { draft = null; assume(); } });
+
   function paid(i) { return sum(data.payouts.filter(function (p) { return p.investor_id === i.id; }), function (p) { return p.amount; }); }
 
   function overview() {
@@ -294,13 +395,13 @@
     var start = new Date(data.plan.startMonth + "T00:00:00Z");
     fill(box, data.results.slice().reverse().map(function (r) {
       var d = new Date(r.month + "T00:00:00Z"), m = (d.getUTCFullYear() - start.getUTCFullYear()) * 12 + d.getUTCMonth() - start.getUTCMonth();
-      var e = m >= 0 ? data.cases[MAIN].ps[Math.min(3, Math.floor(m / 3))] : null, profit = C.resultProfit(r), t = el("table");
+      var e = m >= 0 ? data.sheet[MAIN].ps[Math.min(3, Math.floor(m / 3))] : null, profit = C.resultProfit(r), t = el("table");
       var x = function (f) { return e ? money(f(e)) : "-"; };
       var rows = [["Bonfires", r.bonfires, e ? e.bonfires : "-"], ["Tickets sold", r.tickets_sold, e ? Math.round(e.sold * e.bonfires) : "-"],
         ["Ticket sales", money(r.ticket_sales, true), x(function (p) { return p.tickets; })], ["Bar sales", money(r.bar_sales, true), x(function (p) { return p.bar; })],
         ["Drinks", money(-r.drinks_cost, true), x(function (p) { return -p.drinks; })], ["Venue and other", money(-r.venue_cost - r.other_cost, true), x(function (p) { return -p.venue; })],
         ["Guest DJs", money(-r.dj_cost, true), x(function (p) { return -p.djs; })], ["Profit to share", money(profit, true), x(function (p) { return p.profit; })]];
-      table(t, ["", "Actual", data.cases[MAIN].label], rows, "Profit to share");
+      table(t, ["", "Actual", "Sheet, " + data.sheet[MAIN].label.toLowerCase()], rows, "Profit to share");
       var pays = data.investors.map(function (i) {
         var o = data.owed[i.id].find(function (q) { return q.month === r.month; }), p = data.payouts.find(function (q) { return q.investor_id === i.id && q.month === r.month; });
         if (!o && !p) return null;
@@ -313,8 +414,8 @@
   function payBy(month) { var d = new Date(month + "T00:00:00Z"); d.setUTCMonth(d.getUTCMonth() + 1); d.setUTCDate(14); return d.toISOString().slice(0, 10); }
 
   // Charts are sized to their box, so each is drawn only while its tab is showing.
-  function draw() { if (tab === "overview") payback(); else if (tab === "projection") projection(); }
-  var TABS = ["overview", "projection", "results"];
+  function draw() { if (tab === "overview") payback(); else if (tab === "projection") projection(); else if (tab === "assume") assume(); }
+  var TABS = ["overview", "projection", "assume", "results"];
   function go(t, focus) {
     tab = t;
     TABS.forEach(function (n) { var b = $("t-" + n), on = n === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $("p-" + n).hidden = !on; if (on && focus) b.focus(); });
@@ -322,12 +423,13 @@
   }
   TABS.forEach(function (n, i) {
     $("t-" + n).onclick = function () { go(n); };
-    $("t-" + n).onkeydown = function (e) { var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); go(TABS[(i + d + 3) % 3], true); } };
+    $("t-" + n).onkeydown = function (e) { var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); go(TABS[(i + d + TABS.length) % TABS.length], true); } };
   });
-  var timer; addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(function () { if (data) draw(); }, 120); });
+  var timer; addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(function () { if (data && tab !== "assume") draw(); }, 120); });
 
-  function load(p) {
-    return fetch(URL_, { method: "POST", headers: { "Content-Type": "application/json", "apikey": KEY }, body: JSON.stringify({ p_secret: p }) })
+  function load(p) { return call(URL_, { p_secret: p }); }
+  function call(url, body) {
+    return fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "apikey": KEY }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error("net"); return r.json(); });
   }
   function show(res) {
@@ -335,14 +437,17 @@
     try { sessionStorage.setItem("ac_admin", pass); } catch (e) {}
     $("out").hidden = false;
     if (!res.plan) { lock("No investor plan is loaded yet.", true); return; }
-    data = res; build(data);
-    $("gate").hidden = true; $("view").hidden = false; $("title").textContent = data.plan.name; $("source").textContent = data.plan.source + ". Projections are estimates.";
+    data = res; draft = null; $("anote").textContent = ""; $("gate").hidden = true; $("view").hidden = false; $("title").textContent = data.plan.name;
+    refresh();
+  }
+  function refresh() {
+    build(data); $("source").textContent = (data.adjusted ? "Your numbers, saved " + day(data.adjusted_at) : data.plan.source) + ". Projections are estimates.";
     document.querySelectorAll("[data-legend]").forEach(function (n) { fill(n, data.cases.map(function (c, k) { var s = el("span", null, c.label); s.style.setProperty("--k", COLORS[k]); return s; })); });
     overview(); results(); go(tab);
   }
   function lock(msg, keep) {
     if (!keep) { pass = ""; try { sessionStorage.removeItem("ac_admin"); } catch (e) {} }
-    data = null; ["metrics", "people", "paychart", "profitchart", "paytable", "costs", "notes", "results"].forEach(function (i) { $(i).textContent = ""; });
+    data = null; draft = null; ["events", "compare", "common", "grid", "metrics", "people", "paychart", "profitchart", "paytable", "costs", "notes", "results"].forEach(function (i) { $(i).textContent = ""; });
     $("view").hidden = true; $("out").hidden = true; $("gate").hidden = false; $("pass").value = ""; $("gnote").textContent = msg || ""; $("gnote").className = "note" + (msg ? " err" : "");
   }
   function open_(p) {
