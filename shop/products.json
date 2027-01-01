@@ -33,7 +33,8 @@
         "L": "https://buy.stripe.com/8x214o19E2qV35C6Tc3ks1u",
         "XL": "https://buy.stripe.com/8x23cw9Ga1mR49G6Tc3ks1w"
       },
-      "short": "Agent Casper Tee"
+      "short": "Agent Casper Tee",
+      "soldOut": true
     },
     {
       "id": "formerly-casper-jersey",
