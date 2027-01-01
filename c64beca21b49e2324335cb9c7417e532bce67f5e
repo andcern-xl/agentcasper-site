@@ -1,1 +1,3 @@
 qa-checker: PASS AGE-148 investor dashboard; calc.js matches sheet v8 on 516 values, no investor data in the public repo; 2 Medium open: partial payouts, 24-month term counted in result rows
+
+security: PASS AGE-148 investor dashboard; no private data in the page, text only via text nodes, anon key only. Low (existing): passphrase kept in sessionStorage
