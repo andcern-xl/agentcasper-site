@@ -159,6 +159,7 @@
   function terms(i) { return { amount: i.amount, until: i.share_until, after: i.share_after, afterMonths: i.after_months }; }
   function sum(a, f) { return C.r2(a.reduce(function (t, x) { return t + f(x); }, 0)); }
 
+  function nextMonth(iso, n) { var d = new Date(iso + "T00:00:00Z"); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 10); }
   function build(d) {
     var plan = d.plan;
     d.now = d.adjusted ? merge(plan, d.adjusted) : plan;
@@ -166,9 +167,11 @@
     // What each investor is owed for the months that have results.
     d.owed = {};
     d.investors.forEach(function (i) {
-      var mine = d.results.filter(function (r) { return i.money_in && r.month >= i.first_month; });
-      var pays = C.payback(mine.map(C.resultProfit), terms(i));
-      d.owed[i.id] = mine.map(function (r, n) { return { month: r.month, amount: pays[n].paid }; });
+      // Every calendar month counts, with or without a Bonfire, so the months after payback run out on time.
+      var all = [], last = d.results.length ? d.results[d.results.length - 1].month : "";
+      for (var n = 0; i.money_in && nextMonth(i.first_month, n) <= last; n++) all.push(nextMonth(i.first_month, n));
+      var pays = C.payback(all.map(function (m) { var r = d.results.find(function (x) { return x.month === m; }); return r ? C.resultProfit(r) : 0; }), terms(i));
+      d.owed[i.id] = all.map(function (m, k) { return { month: m, amount: pays[k].paid }; });
     });
   }
   // The numbers that can be changed on this page. Investor terms and labels always come from the sheet.
@@ -264,7 +267,7 @@
     var first = inn[0], be = first && C.breakEven(C.payback(C.months(data.cases[MAIN].ps, N), terms(first)), first.amount);
     var m = [
       ["Money In", money(raised), "of " + money(plan.limit) + " limit"],
-      ["Paid Back", money(back, true), money(Math.max(0, raised - back), true) + " to go"],
+      ["Paid Back", money(back, true), money(sum(inn, function (i) { return Math.max(0, i.amount - paid(i)); }), true) + " to go"],
       ["Expected Payback", be ? monthName(first.first_month, be - 1) : first ? "Over " + N + " months" : "None yet", be ? "month " + be + ", " + data.cases[MAIN].label.toLowerCase() + " case" : ""],
       ["Room Left", money(Math.max(0, left)), fits || "Full"]
     ];
@@ -403,9 +406,12 @@
         ["Guest DJs", money(-r.dj_cost, true), x(function (p) { return -p.djs; })], ["Profit to share", money(profit, true), x(function (p) { return p.profit; })]];
       table(t, ["", "Actual", "Sheet, " + data.sheet[MAIN].label.toLowerCase()], rows, "Profit to share");
       var pays = data.investors.map(function (i) {
-        var o = data.owed[i.id].find(function (q) { return q.month === r.month; }), p = data.payouts.find(function (q) { return q.investor_id === i.id && q.month === r.month; });
-        if (!o && !p) return null;
-        var say = p ? money(p.amount, true) + " paid " + day(p.paid_on) : o.amount > 0 ? money(o.amount, true) + " to pay by " + day(payBy(r.month)) : "Nothing to pay";
+        var o = data.owed[i.id].find(function (q) { return q.month === r.month; }), ps = data.payouts.filter(function (q) { return q.investor_id === i.id && q.month === r.month; });
+        if (!o && !ps.length) return null;
+        var rest = C.r2((o ? o.amount : 0) - sum(ps, function (q) { return q.amount; }));
+        var bits = ps.map(function (q) { return money(q.amount, true) + " paid " + day(q.paid_on); });
+        if (rest > 0) bits.push(money(rest, true) + " to pay by " + day(payBy(r.month))); else if (rest < 0) bits.push(money(-rest, true) + " more than owed");
+        var say = bits.join(", ") || "Nothing to pay";
         return el("li", null, i.name + ": " + say);
       }).filter(Boolean);
       return el("section", { "class": "sec" }, [el("div", { "class": "head" }, el("h2", null, monthName(r.month))), el("div", { "class": "card" }, [el("div", { "class": "scroll" }, t)].concat(pays.length ? [el("ul", { "class": "plain", style: "margin-top:16px" }, pays)] : []))]);
@@ -452,7 +458,7 @@
   }
   function open_(p) {
     pass = p; $("go").disabled = true; $("gnote").textContent = "Checking..."; $("gnote").className = "note";
-    load(p).then(show, function () { $("gnote").textContent = "Could not reach the server. Try again."; $("gnote").className = "note err"; }).then(function () { $("go").disabled = false; });
+    load(p).then(show).catch(function () { $("gnote").textContent = "Could not load. Try again."; $("gnote").className = "note err"; }).then(function () { $("go").disabled = false; });
   }
   $("gform").addEventListener("submit", function (e) { e.preventDefault(); open_($("pass").value); });
   $("out").addEventListener("click", function () { lock(""); });
