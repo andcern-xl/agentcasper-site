@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Investors | Agent Casper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#070709; --paper:#fff; --cloud:#f5f5f5; --soft:#60606c; --hair:#e3e3ea; --track:#e9e9ef; --error:#b3261e;
+    --c0:#f47230; --c1:#257de0; --c2:#00b894; --font:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--cloud); color:var(--ink); font:400 16px/1.5 var(--font); letter-spacing:-.01em; -webkit-font-smoothing:antialiased; }
+  [hidden] { display:none !important; }
+  header { background:var(--paper); border-bottom:1px solid rgba(0,0,0,.08); }
+  .bar { max-width:1000px; margin:0 auto; padding:0 20px; height:64px; display:flex; align-items:center; gap:4px; }
+  .brand { font-weight:700; font-size:17px; letter-spacing:-.03em; margin-right:auto; white-space:nowrap; }
+  main { max-width:1000px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { font-size:28px; line-height:1.2; letter-spacing:-.04em; margin:0 0 4px; }
+  h2 { font-size:18px; line-height:1.3; letter-spacing:-.02em; margin:0; }
+  .sub { color:var(--soft); margin:0; font-size:14px; }
+  .btn { font:600 14px var(--font); min-height:48px; padding:0 20px; border:0; border-radius:100px; background:var(--ink); color:#fff; cursor:pointer; display:inline-flex; align-items:center; text-decoration:none; }
+  .btn.text { background:transparent; color:var(--ink); padding:0 12px; }
+  .bar .btn:last-child { margin-right:-12px; }
+  .btn.text:hover { background:rgba(7,7,9,.06); }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .btn:focus-visible, .tabs button:focus-visible, .group button:focus-visible, summary:focus-visible, .plot:focus-visible { outline:2px solid var(--c1); outline-offset:2px; }
+  .gate { max-width:420px; margin:64px auto 0; background:var(--paper); border-radius:16px; padding:28px; }
+  .gate h1 { font-size:22px; }
+  .field { display:block; margin:20px 0 16px; background:#f0f0f4; border-radius:8px 8px 0 0; border-bottom:1px solid var(--soft); padding:8px 14px 6px; }
+  .field:focus-within { border-bottom:2px solid var(--ink); padding-bottom:5px; }
+  .field span { display:block; font-size:12px; color:var(--soft); }
+  .field input { width:100%; border:0; background:transparent; font:400 16px var(--font); padding:4px 0; outline:0; color:var(--ink); }
+  .gate .end { display:flex; justify-content:flex-end; }
+  .note { color:var(--soft); font-size:14px; margin:0; } .note.err { color:var(--error); }
+  .tabs { display:flex; border-bottom:1px solid var(--hair); margin:24px 0; }
+  .tabs button { flex:1; max-width:180px; min-height:48px; border:0; background:none; font:600 14px var(--font); color:var(--soft); cursor:pointer; position:relative; }
+  .tabs button[aria-selected=true] { color:var(--ink); }
+  .tabs button[aria-selected=true]::after { content:""; position:absolute; left:20%; right:20%; bottom:-1px; height:3px; border-radius:3px 3px 0 0; background:var(--ink); }
+  .sec { margin:0 0 32px; }
+  .head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:0 0 12px; min-height:48px; }
+  .card { background:var(--paper); border-radius:16px; padding:20px; }
+  .metrics { margin:0; display:grid; grid-template-columns:repeat(4,1fr); gap:20px 24px; }
+  .metrics dt { font-size:14px; color:var(--soft); } .metrics dd { margin:0; } .metrics dd b { display:block; font-size:28px; line-height:1.25; font-weight:600; letter-spacing:-.04em; }
+  .metrics dd span { font-size:13px; color:var(--soft); }
+  .rows { list-style:none; margin:0; padding:0 20px; }
+  .rows li { padding:20px 0; } .rows li + li { border-top:1px solid var(--hair); }
+  .line { display:flex; justify-content:space-between; align-items:baseline; gap:16px; }
+  .line b { font-weight:600; } .line + .track { margin:12px 0 8px; }
+  .track { height:8px; border-radius:4px; background:var(--track); overflow:hidden; } .track i { display:block; height:100%; border-radius:4px; background:var(--c1); }
+  .facts { display:flex; flex-wrap:wrap; gap:2px 20px; font-size:14px; color:var(--soft); }
+  .group { display:inline-flex; gap:2px; } .group button { min-height:48px; padding:0 16px; border:0; background:#e6e6ec; color:var(--ink); font:600 14px var(--font); cursor:pointer; border-radius:8px; }
+  .group button:first-child { border-radius:24px 8px 8px 24px; } .group button:last-child { border-radius:8px 24px 24px 8px; }
+  .group button[aria-pressed=true] { background:var(--ink); color:#fff; border-radius:24px; }
+  .legend { display:flex; flex-wrap:wrap; gap:4px 20px; font-size:14px; color:var(--soft); margin:0 0 8px; }
+  .legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; background:var(--k); margin-right:8px; }
+  .plot { position:relative; touch-action:pan-y; border-radius:8px; } .plot svg { display:block; width:100%; overflow:visible; }
+  .plot text { font:500 12px var(--font); fill:var(--soft); } .plot text.v { fill:var(--ink); font-weight:600; }
+  .tip { position:absolute; top:0; pointer-events:none; background:var(--ink); color:#fff; border-radius:8px; padding:8px 12px; font-size:13px; line-height:1.5; white-space:nowrap; z-index:2; }
+  .tip b { display:block; } .tip i { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:6px; }
+  details { margin-top:8px; } summary { min-height:48px; display:inline-flex; align-items:center; cursor:pointer; font-weight:600; font-size:14px; } summary::-webkit-details-marker { display:none; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:14px; font-variant-numeric:tabular-nums; }
+  th, td { text-align:right; padding:10px 0 10px 16px; border-top:1px solid var(--hair); white-space:nowrap; font-weight:400; }
+  thead th { border-top:0; color:var(--soft); font-size:13px; } th:first-child, td:first-child { text-align:left; padding-left:0; white-space:normal; }
+  tr.sum th, tr.sum td { font-weight:700; }
+  .plain { margin:0; padding:0; list-style:none; color:var(--soft); font-size:14px; } .plain li + li { margin-top:4px; }
+  .empty { color:var(--soft); margin:0; }
+  @media (max-width:700px) { .metrics { grid-template-columns:1fr 1fr; } .metrics dd b { font-size:24px; } .card { padding:16px; } .rows { padding:0 16px; } main { padding:24px 16px 64px; } .bar { padding:0 16px; }
+    .group.full { display:flex; width:100%; } .group.full button { flex:1; padding:0 8px; }
+    #costs th, #costs td { font-size:13px; } #costs th:not(:first-child), #costs td { padding-left:8px; } }
+</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+<header><div class="bar"><div class="brand">Agent Casper</div><a class="btn text" href="/admin/">Enquiries</a><button class="btn text" id="out" hidden>Lock</button></div></header>
+<main>
+  <section class="gate" id="gate">
+    <h1>Investors</h1>
+    <form id="gform"><label class="field"><span>Passphrase</span><input id="pass" type="password" autocomplete="current-password" required></label><p class="note" id="gnote" role="status"></p><div class="end"><button class="btn" id="go" type="submit">Unlock</button></div></form>
+  </section>
+  <div id="view" hidden>
+    <h1 id="title"></h1>
+    <p class="sub" id="source"></p>
+    <div class="tabs" role="tablist" aria-label="Investors">
+      <button role="tab" id="t-overview" aria-controls="p-overview">Overview</button>
+      <button role="tab" id="t-projection" aria-controls="p-projection">Projection</button>
+      <button role="tab" id="t-results" aria-controls="p-results">Results</button>
+    </div>
+    <div role="tabpanel" id="p-overview" aria-labelledby="t-overview">
+      <section class="sec card"><dl class="metrics" id="metrics"></dl></section>
+      <section class="sec"><div class="head"><h2>Investors</h2></div><div class="card" style="padding:0"><ul class="rows" id="people"></ul></div></section>
+      <section class="sec"><div class="head"><h2>Paid to One Investor</h2><div class="group" id="opts" role="group" aria-label="Amount invested"></div></div>
+        <div class="card"><div class="legend" data-legend></div><div class="plot" id="paychart" tabindex="0" role="group" aria-label="Total paid by month. Left and right arrows move between months."></div>
+          <details><summary>Show as a table</summary><div class="scroll"><table id="paytable"></table></div></details></div></section>
+    </div>
+    <div role="tabpanel" id="p-projection" aria-labelledby="t-projection">
+      <section class="sec"><div class="head"><h2>Profit to Share per Month</h2></div>
+        <div class="card"><div class="legend" data-legend></div><div class="plot" id="profitchart"></div></div></section>
+      <section class="sec"><div class="head"><h2>Sales and Costs per Month</h2><div class="group full" id="cases" role="group" aria-label="Case"></div></div>
+        <div class="card"><div class="scroll"><table id="costs"></table></div></div></section>
+      <ul class="plain" id="notes"></ul>
+    </div>
+    <div role="tabpanel" id="p-results" aria-labelledby="t-results"><div id="results"></div></div>
+  </div>
+</main>
+<script src="/admin/investors/calc.js"></script>
+<script>
+(function () {
+  // Public anon key: it can call admin_investors (which checks the passphrase) and cannot read any table.
+  var URL_ = "https://kximauhhpfybrhomkjii.supabase.co/rest/v1/rpc/admin_investors";
+  var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt4aW1hdWhocGZ5YnJob21ramlpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE3OTQxMjgsImV4cCI6MjEwNzM3MDEyOH0.hh6Ul60PRc5wX4IO9nTAX8AYrH1DoiSDQUKDErIMG4k";
+  var C = window.InvestorCalc, $ = function (id) { return document.getElementById(id); };
+  var COLORS = ["var(--c0)", "var(--c1)", "var(--c2)"], MAIN = 1, N = 36, BANDS = ["Months 1 to 3", "Months 4 to 6", "Months 7 to 9", "Months 10 to 12"];
+  var pass = "", data = null, opt = 0, kase = MAIN, tab = "overview";
+
+  // All text goes in through textContent, never as HTML.
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag); put(e, attrs, kids); return e;
+  }
+  function svg(tag, attrs, kids) {
+    var e = document.createElementNS("http://www.w3.org/2000/svg", tag); put(e, attrs, kids); return e;
+  }
+  function put(e, attrs, kids) {
+    for (var k in attrs || {}) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    [].concat(kids == null ? [] : kids).forEach(function (c) { e.appendChild(typeof c === "object" ? c : document.createTextNode(String(c))); });
+  }
+  function fill(node, kids) { node.textContent = ""; put(node, null, kids); }
+  function money(n, cents) {
+    var v = cents ? C.r2(n) : Math.round(n) || 0;
+    var s = Math.abs(v).toLocaleString("en-SG", cents && v % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 });
+    return (v < 0 ? "-" : "") + "S$" + s;
+  }
+  function pct(n) { return +(n * 100).toFixed(1) + "%"; }
+  function day(iso) { return new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short", year: "numeric" }).replace(/,/g, ""); }
+  function monthName(iso, add) {
+    var d = new Date(iso + "T00:00:00Z"); d.setUTCMonth(d.getUTCMonth() + (add || 0));
+    return d.toLocaleDateString("en-GB", { timeZone: "UTC", month: "short", year: "numeric" });
+  }
+  function terms(i) { return { amount: i.amount, until: i.share_until, after: i.share_after, afterMonths: i.after_months }; }
+  function sum(a, f) { return C.r2(a.reduce(function (t, x) { return t + f(x); }, 0)); }
+
+  function build(d) {
+    var plan = d.plan;
+    d.cases = plan.cases.map(function (c) { return { label: c.label, raw: c, ps: C.periods(plan, c) }; });
+    // What each investor is owed for the months that have results.
+    d.owed = {};
+    d.investors.forEach(function (i) {
+      var mine = d.results.filter(function (r) { return i.money_in && r.month >= i.first_month; });
+      var pays = C.payback(mine.map(C.resultProfit), terms(i));
+      d.owed[i.id] = mine.map(function (r, n) { return { month: r.month, amount: pays[n].paid }; });
+    });
+  }
+  function paid(i) { return sum(data.payouts.filter(function (p) { return p.investor_id === i.id; }), function (p) { return p.amount; }); }
+
+  function overview() {
+    var plan = data.plan, inn = data.investors.filter(function (i) { return i.money_in; });
+    var raised = sum(inn, function (i) { return i.amount; }), back = sum(inn, paid), left = plan.limit - sum(data.investors, function (i) { return i.amount; });
+    var fits = plan.options.slice().reverse().map(function (o) { return [Math.floor(left / o.amount), o.label]; }).filter(function (x) { return x[0] > 0; })
+      .map(function (x) { return x[0] + " x " + x[1]; }).join(" or ");
+    var first = inn[0], be = first && C.breakEven(C.payback(C.months(data.cases[MAIN].ps, N), terms(first)), first.amount);
+    var m = [
+      ["Money In", money(raised), "of " + money(plan.limit) + " limit"],
+      ["Paid Back", money(back, true), money(Math.max(0, raised - back), true) + " to go"],
+      ["Expected Payback", be ? monthName(first.first_month, be - 1) : first ? "Over " + N + " months" : "None yet", be ? "month " + be + ", " + data.cases[MAIN].label.toLowerCase() + " case" : ""],
+      ["Room Left", money(Math.max(0, left)), fits || "Full"]
+    ];
+    fill($("metrics"), m.map(function (x) { return el("div", null, [el("dt", null, x[0]), el("dd", null, [el("b", null, x[1]), el("span", null, x[2])])]); }));
+    fill($("people"), data.investors.length ? data.investors.map(function (i) {
+      var p = paid(i), w = Math.min(100, p / i.amount * 100), due = C.r2(sum(data.owed[i.id], function (o) { return o.amount; }) - p);
+      var t = el("i"); t.style.width = w + "%";
+      var facts = [!i.money_in ? "Money not in yet" : i.received_on ? "Money in " + day(i.received_on) : "Money in, date not set",
+        pct(i.share_until) + " of profit until paid back, then " + pct(i.share_after) + " for " + i.after_months + " months",
+        "Shares from " + monthName(i.first_month)];
+      if (due > 0) facts.push(money(due, true) + " owed now");
+      return el("li", null, [
+        el("div", { "class": "line" }, [el("b", null, i.name), el("span", null, money(p, true) + " of " + money(i.amount) + " paid back")]),
+        el("div", { "class": "track", role: "progressbar", "aria-label": "Paid back to " + i.name, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": Math.round(w) }, t),
+        el("div", { "class": "facts" }, facts.map(function (f) { return el("span", null, f); }))]);
+    }) : el("li", { "class": "empty" }, "No investors yet."));
+  }
+
+  function group(node, labels, on, pick) {
+    fill(node, labels.map(function (l, n) { var b = el("button", { type: "button", "aria-pressed": n === on }, l); b.onclick = function () { pick(n); node.children[n].focus(); }; return b; }));
+  }
+  function ticks(lo, hi) {
+    var raw = (hi - lo) / 4, p = Math.pow(10, Math.floor(Math.log10(raw))), s = [1, 2, 2.5, 5, 10].map(function (k) { return k * p; }).find(function (x) { return x >= raw; }), out = [];
+    for (var v = Math.floor(lo / s) * s; v < hi + s; v += s) out.push(C.r2(v));
+    return out;
+  }
+  function frame(node, H, ts, L, R) {
+    var W = Math.max(280, node.clientWidth), T = 12, B = 28, a = ts[0], z = ts[ts.length - 1];
+    var y = function (v) { return T + (H - T - B) * (1 - (v - a) / (z - a)); };
+    var s = svg("svg", { viewBox: "0 0 " + W + " " + H, height: H, "aria-hidden": "true" });
+    ts.forEach(function (v) {
+      s.appendChild(svg("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v === 0 ? "#8a8a96" : "#e9e9ef" }));
+      s.appendChild(svg("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, money(v)));
+    });
+    return { s: s, W: W, H: H, y: y };
+  }
+  function tipAt(tip, node, x, title, lines) {
+    fill(tip, [el("b", null, title)].concat(lines.map(function (l) { var i = el("i"); i.style.background = l[0]; return el("div", null, [i, l[1]]); })));
+    tip.hidden = false;
+    var w = tip.offsetWidth, W = node.clientWidth;
+    tip.style.left = Math.max(0, Math.min(W - w, x + 12 + w > W ? x - w - 12 : x + 12)) + "px";
+  }
+
+  function payChart() {
+    var node = $("paychart"), o = data.plan.options[opt], start = data.plan.startMonth;
+    var rows = data.cases.map(function (c) { return C.payback(C.months(c.ps, N), o); });
+    var max = Math.max.apply(null, rows.map(function (r) { return r[N - 1].total; }).concat(o.amount));
+    var L = 64, R = 76, f = frame(node, 300, ticks(0, max), L, R), x = function (m) { return L + (f.W - L - R) * m / N; }, s = f.s;
+    [0, 12, 24, 36].forEach(function (m) { s.appendChild(svg("text", { x: x(m), y: f.H - 6, "text-anchor": "middle" }, m ? "Month " + m : "Start")); });
+    s.appendChild(svg("line", { x1: L, x2: f.W - R, y1: f.y(o.amount), y2: f.y(o.amount), stroke: "#070709", "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
+    s.appendChild(svg("text", { "class": "v", x: f.W - R, y: f.y(o.amount) + 17, "text-anchor": "end" }, money(o.amount) + " put in"));
+    rows.forEach(function (r, k) {
+      var pts = [[0, 0]].concat(r.map(function (p, m) { return [m + 1, p.total]; }));
+      s.appendChild(svg("polyline", { points: pts.map(function (p) { return x(p[0]) + "," + f.y(p[1]); }).join(" "), fill: "none", stroke: COLORS[k], "stroke-width": 2, "stroke-linejoin": "round" }));
+      s.appendChild(svg("text", { "class": "v", x: x(N) + 8, y: f.y(r[N - 1].total) + 4 }, money(r[N - 1].total)));
+      var b = C.breakEven(r, o.amount);
+      if (b) s.appendChild(svg("circle", { cx: x(b), cy: f.y(o.amount), r: 5, fill: COLORS[k], stroke: "#fff", "stroke-width": 2 }));
+    });
+    var hair = svg("line", { y1: 12, y2: f.H - 28, stroke: "#8a8a96", visibility: "hidden" }); s.appendChild(hair);
+    var tip = el("div", { "class": "tip", role: "status" }); tip.hidden = true;
+    fill(node, [s, tip]);
+    var at = 0;
+    function show(m) {
+      at = Math.max(1, Math.min(N, m)); hair.setAttribute("x1", x(at)); hair.setAttribute("x2", x(at)); hair.setAttribute("visibility", "visible");
+      tipAt(tip, node, x(at), "Month " + at + ", " + monthName(start, at - 1), rows.map(function (r, k) { return [COLORS[k], data.cases[k].label + " " + money(r[at - 1].total)]; }).reverse());
+    }
+    function hide() { hair.setAttribute("visibility", "hidden"); tip.hidden = true; }
+    node.onpointermove = node.onpointerdown = function (e) { show(Math.round((e.clientX - node.getBoundingClientRect().left - L) / (f.W - L - R) * N)); };
+    node.onpointerleave = node.onblur = hide;
+    node.onkeydown = function (e) { if (e.key === "ArrowRight") show(at + 1); else if (e.key === "ArrowLeft") show(at - 1); else if (e.key === "Escape") hide(); else return; e.preventDefault(); };
+    var body = [["Break even", function (r) { var b = C.breakEven(r, o.amount); return b ? "Month " + b : "Over " + N + " months"; }]]
+      .concat([12, 24, 36].map(function (m) { return ["Paid by month " + m, function (r) { return money(r[m - 1].total); }]; }));
+    table($("paytable"), [""].concat(data.cases.map(function (c) { return c.label; })), body.map(function (b) { return [b[0]].concat(rows.map(b[1])); }));
+  }
+
+  function profitChart() {
+    var node = $("profitchart"), all = [].concat.apply([0], data.cases.map(function (c) { return c.ps.map(function (p) { return p.profit; }); }));
+    var L = 64, R = 4, f = frame(node, 280, ticks(Math.min.apply(null, all), Math.max.apply(null, all)), L, R), s = f.s, band = (f.W - L - R) / 4, bw = Math.min(46, (band - 20) / 3 - 2);
+    var tip = el("div", { "class": "tip" }); tip.hidden = true;
+    data.cases[0].ps.forEach(function (_, i) {
+      var mid = L + band * (i + .5);
+      data.cases.forEach(function (c, k) {
+        var v = c.ps[i].profit, x0 = mid + (k - 1.5) * (bw + 2) + 1, y0 = f.y(0), h = Math.abs(f.y(v) - y0), up = v >= 0, r = Math.min(4, h, bw / 2);
+        var d = up ? "M" + x0 + "," + y0 + "v" + -(h - r) + "q0," + -r + " " + r + "," + -r + "h" + (bw - 2 * r) + "q" + r + ",0 " + r + "," + r + "v" + (h - r) + "z"
+                   : "M" + x0 + "," + y0 + "v" + (h - r) + "q0," + r + " " + r + "," + r + "h" + (bw - 2 * r) + "q" + r + ",0 " + r + "," + -r + "v" + -(h - r) + "z";
+        s.appendChild(svg("path", { d: d, fill: COLORS[k] }));
+        if (k === MAIN && f.W > 600) s.appendChild(svg("text", { "class": "v", x: x0 + bw / 2, y: up ? f.y(v) - 6 : f.y(v) + 15, "text-anchor": "middle" }, money(v)));
+      });
+      s.appendChild(svg("text", { x: mid, y: f.H - 6, "text-anchor": "middle" }, f.W > 600 ? BANDS[i] : BANDS[i].replace("Months ", "").replace(" to ", "-")));
+      var hit = svg("rect", { x: L + band * i, y: 0, width: band, height: f.H, fill: "transparent" });
+      hit.onpointerenter = hit.onpointerdown = function () { tipAt(tip, node, mid, BANDS[i], data.cases.map(function (c, k) { return [COLORS[k], c.label + " " + money(c.ps[i].profit)]; }).reverse()); };
+      s.appendChild(hit);
+    });
+    node.onpointerleave = function () { tip.hidden = true; };
+    fill(node, [s, tip]);
+    $("profitchart").setAttribute("role", "img");
+    $("profitchart").setAttribute("aria-label", "Profit to share per month. " + data.cases.map(function (c) { return c.label + ": " + c.ps.map(function (p) { return money(p.profit); }).join(", "); }).join(". "));
+  }
+
+  function table(node, head, rows, strong) {
+    fill(node, [el("thead", null, el("tr", null, head.map(function (h) { return el("th", { scope: "col" }, h); }))),
+      el("tbody", null, rows.map(function (r) { return el("tr", { "class": r[0] === strong ? "sum" : null }, r.map(function (v, i) { return el(i ? "td" : "th", i ? null : { scope: "row" }, v); })); }))]);
+  }
+  function costTable() {
+    var ps = data.cases[kase].ps, row = function (l, f) { return [l].concat(ps.map(f)); };
+    table($("costs"), ["Months", "1 to 3", "4 to 6", "7 to 9", "10 to 12"], [
+      row("Ticket price", function (p) { return "S$" + p.price.toFixed(2); }),
+      row("Bonfires", function (p) { return p.bonfires; }),
+      row("Ticket sales", function (p) { return money(p.tickets); }), row("Bar sales", function (p) { return money(p.bar); }),
+      row("Drinks", function (p) { return money(-p.drinks); }), row("Venue and other", function (p) { return money(-p.venue); }), row("Guest DJs", function (p) { return money(-p.djs); }),
+      row("Profit to share", function (p) { return money(p.profit); }),
+      row("Tickets sold per Bonfire", function (p) { return Math.round(p.sold); }),
+      row("Tickets to cover costs", function (p) { return p.toCover == null ? "n/a" : p.toCover; })], "Profit to share");
+  }
+  function payback() {
+    group($("opts"), data.plan.options.map(function (o) { return o.label; }), opt, function (n) { opt = n; payback(); });
+    payChart();
+  }
+  function projection() {
+    group($("cases"), data.cases.map(function (c) { return c.label; }), kase, function (n) { kase = n; projection(); });
+    profitChart(); costTable();
+    fill($("notes"), (data.plan.notes || []).map(function (t) { return el("li", null, t); }));
+  }
+
+  function results() {
+    var box = $("results");
+    if (!data.results.length) { fill(box, el("div", { "class": "card" }, el("p", { "class": "empty" }, "No results yet. Each month with a Bonfire gets its sales, costs and payouts here."))); return; }
+    var start = new Date(data.plan.startMonth + "T00:00:00Z");
+    fill(box, data.results.slice().reverse().map(function (r) {
+      var d = new Date(r.month + "T00:00:00Z"), m = (d.getUTCFullYear() - start.getUTCFullYear()) * 12 + d.getUTCMonth() - start.getUTCMonth();
+      var e = m >= 0 ? data.cases[MAIN].ps[Math.min(3, Math.floor(m / 3))] : null, profit = C.resultProfit(r), t = el("table");
+      var x = function (f) { return e ? money(f(e)) : "-"; };
+      var rows = [["Bonfires", r.bonfires, e ? e.bonfires : "-"], ["Tickets sold", r.tickets_sold, e ? Math.round(e.sold * e.bonfires) : "-"],
+        ["Ticket sales", money(r.ticket_sales, true), x(function (p) { return p.tickets; })], ["Bar sales", money(r.bar_sales, true), x(function (p) { return p.bar; })],
+        ["Drinks", money(-r.drinks_cost, true), x(function (p) { return -p.drinks; })], ["Venue and other", money(-r.venue_cost - r.other_cost, true), x(function (p) { return -p.venue; })],
+        ["Guest DJs", money(-r.dj_cost, true), x(function (p) { return -p.djs; })], ["Profit to share", money(profit, true), x(function (p) { return p.profit; })]];
+      table(t, ["", "Actual", data.cases[MAIN].label], rows, "Profit to share");
+      var pays = data.investors.map(function (i) {
+        var o = data.owed[i.id].find(function (q) { return q.month === r.month; }), p = data.payouts.find(function (q) { return q.investor_id === i.id && q.month === r.month; });
+        if (!o && !p) return null;
+        var say = p ? money(p.amount, true) + " paid " + day(p.paid_on) : o.amount > 0 ? money(o.amount, true) + " to pay by " + day(payBy(r.month)) : "Nothing to pay";
+        return el("li", null, i.name + ": " + say);
+      }).filter(Boolean);
+      return el("section", { "class": "sec" }, [el("div", { "class": "head" }, el("h2", null, monthName(r.month))), el("div", { "class": "card" }, [el("div", { "class": "scroll" }, t)].concat(pays.length ? [el("ul", { "class": "plain", style: "margin-top:16px" }, pays)] : []))]);
+    }));
+  }
+  function payBy(month) { var d = new Date(month + "T00:00:00Z"); d.setUTCMonth(d.getUTCMonth() + 1); d.setUTCDate(14); return d.toISOString().slice(0, 10); }
+
+  // Charts are sized to their box, so each is drawn only while its tab is showing.
+  function draw() { if (tab === "overview") payback(); else if (tab === "projection") projection(); }
+  var TABS = ["overview", "projection", "results"];
+  function go(t, focus) {
+    tab = t;
+    TABS.forEach(function (n) { var b = $("t-" + n), on = n === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; $("p-" + n).hidden = !on; if (on && focus) b.focus(); });
+    draw();
+  }
+  TABS.forEach(function (n, i) {
+    $("t-" + n).onclick = function () { go(n); };
+    $("t-" + n).onkeydown = function (e) { var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); go(TABS[(i + d + 3) % 3], true); } };
+  });
+  var timer; addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(function () { if (data) draw(); }, 120); });
+
+  function load(p) {
+    return fetch(URL_, { method: "POST", headers: { "Content-Type": "application/json", "apikey": KEY }, body: JSON.stringify({ p_secret: p }) })
+      .then(function (r) { if (!r.ok) throw new Error("net"); return r.json(); });
+  }
+  function show(res) {
+    if (!res || !res.ok) { lock(res && res.error === "locked" ? "Too many wrong tries. Wait 15 minutes and try again." : "That passphrase is not right."); return; }
+    try { sessionStorage.setItem("ac_admin", pass); } catch (e) {}
+    $("out").hidden = false;
+    if (!res.plan) { lock("No investor plan is loaded yet.", true); return; }
+    data = res; build(data);
+    $("gate").hidden = true; $("view").hidden = false; $("title").textContent = data.plan.name; $("source").textContent = data.plan.source + ". Projections are estimates.";
+    document.querySelectorAll("[data-legend]").forEach(function (n) { fill(n, data.cases.map(function (c, k) { var s = el("span", null, c.label); s.style.setProperty("--k", COLORS[k]); return s; })); });
+    overview(); results(); go(tab);
+  }
+  function lock(msg, keep) {
+    if (!keep) { pass = ""; try { sessionStorage.removeItem("ac_admin"); } catch (e) {} }
+    data = null; ["metrics", "people", "paychart", "profitchart", "paytable", "costs", "notes", "results"].forEach(function (i) { $(i).textContent = ""; });
+    $("view").hidden = true; $("out").hidden = true; $("gate").hidden = false; $("pass").value = ""; $("gnote").textContent = msg || ""; $("gnote").className = "note" + (msg ? " err" : "");
+  }
+  function open_(p) {
+    pass = p; $("go").disabled = true; $("gnote").textContent = "Checking..."; $("gnote").className = "note";
+    load(p).then(show, function () { $("gnote").textContent = "Could not reach the server. Try again."; $("gnote").className = "note err"; }).then(function () { $("go").disabled = false; });
+  }
+  $("gform").addEventListener("submit", function (e) { e.preventDefault(); open_($("pass").value); });
+  $("out").addEventListener("click", function () { lock(""); });
+  var saved = ""; try { saved = sessionStorage.getItem("ac_admin") || ""; } catch (e) {}
+  if (saved) open_(saved);
+})();
+</script>
+</body>
+</html>
